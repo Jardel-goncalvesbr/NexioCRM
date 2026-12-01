@@ -1,8 +1,10 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+import { traduzir } from "@/lib/i18n/dicionario";
 
 import { VitrineComercial } from "./VitrineComercial";
-import { perguntasFrequentes, planos, reais, recursos } from "./conteudo";
+import { perguntasFrequentes, planos, promocaoVigente, reais, recursos } from "./conteudo";
 
 const MARCA = {
   nome: "Marca da Revenda",
@@ -11,7 +13,7 @@ const MARCA = {
   accentFg: "#ffffff",
 };
 
-function montar(contato: { whatsapp?: string | null; email?: string } = {}) {
+function montar(contato: { whatsapp?: string | null; email?: string; agora?: Date } = {}) {
   return render(
     <VitrineComercial
       marca={MARCA}
@@ -19,6 +21,7 @@ function montar(contato: { whatsapp?: string | null; email?: string } = {}) {
       email={contato.email ?? ""}
       ano={2026}
       idioma="pt-BR"
+      agora={contato.agora}
     />,
   );
 }
@@ -63,6 +66,72 @@ describe("VitrineComercial — planos", () => {
     expect(
       within(screen.getByRole("article", { name: "Plano Essencial" })).queryByRole("link"),
     ).toBeNull();
+  });
+});
+
+describe("VitrineComercial — promoção de Natal e escopo do Completo", () => {
+  const profissional = planos.find((p) => p.id === "profissional")!;
+  const completo = planos.find((p) => p.id === "completo")!;
+  const texto = "Natal: R$ 199/mês nos 12 primeiros meses, sem fidelidade. Até 24/12.";
+  const fim = Date.parse("2026-12-24T23:59:59-03:00");
+  const cartao = () => screen.getByRole("article", { name: "Plano Profissional" });
+
+  it("um instante antes do fim: R$ 299 riscado, R$ 199/mês em destaque e o selo", () => {
+    montar({ agora: new Date(fim - 1) });
+    expect(cartao().querySelector("s")?.textContent).toBe("R$ 299");
+    expect(cartao().querySelector(".vc-preco")?.textContent).toBe("R$ 199/mês");
+    expect(within(cartao()).getByText(texto)).toBeInTheDocument();
+    expect(document.querySelectorAll(".vc-planos s")).toHaveLength(1);
+  });
+
+  it.each([0, 1])("%i ms depois do fim: volta ao preço normal, sem selo", (ms) => {
+    montar({ agora: new Date(fim + ms) });
+    expect(cartao().querySelector("s")).toBeNull();
+    expect(cartao().querySelector(".vc-preco")?.textContent).toBe("R$ 299/mês");
+    expect(within(cartao()).queryByText(texto)).toBeNull();
+  });
+
+  it("sem data explícita, cada renderização usa a data da visita", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(fim - 1);
+      const { unmount } = montar();
+      expect(cartao().querySelector(".vc-preco")?.textContent).toBe("R$ 199/mês");
+      unmount();
+      vi.setSystemTime(fim);
+      montar();
+      expect(cartao().querySelector(".vc-preco")?.textContent).toBe("R$ 299/mês");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("data inválida não liga a promoção", () => {
+    const promocao = { ...profissional.promocao!, validaAte: "data inválida" };
+    expect(promocaoVigente({ ...profissional, promocao }, new Date(0))).toBeNull();
+  });
+
+  it("Completo: preço, implantação, itens e a nota depois dos itens", () => {
+    montar();
+    const card = screen.getByRole("article", { name: "Plano Completo" });
+    expect(card.textContent).toContain("R$ 599/mês");
+    expect(card.textContent).toContain("Implantação única: R$ 1.499");
+    expect([...card.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
+      "Tudo do Profissional",
+      "Até 3 automações sob medida (n8n) na implantação",
+      "1 integração com site ou loja",
+      "1 automação nova ou ajuste por mês",
+      "Relatório mensal",
+    ]);
+    expect(card.querySelector("ul")?.nextElementSibling?.textContent).toBe(
+      "Automações extras a partir de R$ 297.",
+    );
+  });
+
+  it("todo texto novo tem espanhol no dicionário", () => {
+    for (const chave of [...completo.itens, completo.nota!, texto, "Preço normal:"]) {
+      expect(traduzir(chave, "es")).not.toBe(chave);
+    }
   });
 });
 

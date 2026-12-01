@@ -14,6 +14,7 @@ import {
   passosDaImplantacao,
   perguntasFrequentes,
   planos,
+  promocaoVigente,
   reais,
   recursos,
   segmentos,
@@ -44,6 +45,8 @@ type Props = {
   ano: number;
   /** Idioma do visitante; `pt-BR` devolve o texto original byte a byte. */
   idioma: Idioma;
+  /** Momento da visita; decide se a promoção do plano ainda vale. */
+  agora?: Date;
 };
 
 function linkDoWhatsapp(numero: string, mensagem: string): string {
@@ -68,7 +71,15 @@ function Cabeca({ sobre, titulo, apoio }: { sobre: string; titulo: ReactNode; ap
   );
 }
 
-export function VitrineComercial({ marca, whatsapp, email, ano, idioma }: Props) {
+export function VitrineComercial({
+  marca,
+  whatsapp,
+  email,
+  ano,
+  idioma,
+  // `/` é `force-dynamic`: a data é a de cada visita, não a do build.
+  agora = new Date(),
+}: Props) {
   const t = (texto: string) => traduzir(texto, idioma);
   // `{marca}` (e `{plano}`) entram DEPOIS da tradução, como em `avisos-da-central`.
   const logo = marca.logoDarkUrl || marca.logoUrl;
@@ -385,6 +396,7 @@ export function VitrineComercial({ marca, whatsapp, email, ano, idioma }: Props)
             <div className="vc-planos">
               {planos.map((plano) => {
                 const nomeDoPlano = t(plano.nome);
+                const promocao = promocaoVigente(plano, agora);
                 const contratar =
                   zap(
                     t("Olá! Tenho interesse no plano {plano} do {marca}.")
@@ -405,8 +417,17 @@ export function VitrineComercial({ marca, whatsapp, email, ano, idioma }: Props)
                     ) : null}
                     <h3>{nomeDoPlano}</h3>
                     <p className="vc-paraQuem">{t(plano.paraQuem)}</p>
+                    {promocao ? (
+                      <>
+                        <p className="vc-promoSelo">{t(promocao.texto)}</p>
+                        <p className="vc-precoAntigo">
+                          <span className="sr-only">{t("Preço normal:")} </span>
+                          <s>{reais(plano.mensalidade)}</s>
+                        </p>
+                      </>
+                    ) : null}
                     <p className="vc-preco">
-                      {reais(plano.mensalidade)}
+                      {reais(promocao?.precoMensal ?? plano.mensalidade)}
                       <small>{t("/mês")}</small>
                     </p>
                     <p className="vc-implantacaoValor">
@@ -417,6 +438,7 @@ export function VitrineComercial({ marca, whatsapp, email, ano, idioma }: Props)
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
+                    {plano.nota ? <p className="vc-planoNota">{t(plano.nota)}</p> : null}
                     {contratar ? (
                       <a
                         className={`vc-btn ${plano.destaque ? "vc-btnWa" : "vc-btnFantasma"}`}
