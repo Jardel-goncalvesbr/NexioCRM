@@ -1,0 +1,132 @@
+name: curso-nexio
+# Roda SO nesta branch. Nao usa segredos, nao publica imagem, nao faz deploy.
+on:
+  push:
+    branches: ["nexio/curso-nexio-aprende"]
+permissions:
+  contents: read
+concurrency:
+  group: curso-nexio
+  cancel-in-progress: true
+env:
+  CURSO_IDIOMA: pt-BR
+  CURSO_URL: http://127.0.0.1:3460
+  CURSO_VERSAO_FOTOS: "1.129.0"
+  # commit do app fotografado (a main); a branch so acrescenta textos do curso
+  CURSO_COMMIT_FOTOS: 8a962f986092e99194f9ae08a2a6c46f3aa99db5
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ["0", "1", "2", "3", "4", "5", "6", "7", "jornadas"]
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/preparar-node
+      - name: App igual ao commit fotografado
+        run: |
+          git fetch -q --depth=1 origin "$CURSO_COMMIT_FOTOS"
+          fora=$(git diff --name-only "$CURSO_COMMIT_FOTOS" HEAD | grep -vE '^(curso/|\.github/workflows/curso-nexio\.yml$)' || true)
+          if [ -n "$fora" ]; then echo "a branch mudou arquivos do app:"; echo "$fora"; exit 1; fi
+      - name: Bancada (Supabase local, env de teste, build)
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" "$RUNNER_TEMP/log"
+          printf '#!/bin/sh\nexec npx --yes supabase@2.117.0 "$@"\n' > "$RUNNER_TEMP/bin/supabase"
+          chmod +x "$RUNNER_TEMP/bin/supabase"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/bin:$PATH"
+          # a saida tem chaves locais: fica fora do log publico
+          bash scripts/local-supabase.sh start > "$RUNNER_TEMP/log/supabase.log" 2>&1 || { echo "supabase falhou"; exit 1; }
+          E2E_PORT=3460 pnpm -s e2e:env
+          pnpm -s e2e:build
+          pnpm -s exec tsx --env-file=.env.e2e scripts/bootstrap-owner.ts > "$RUNNER_TEMP/log/owner.log" 2>&1 || { echo "bootstrap falhou"; exit 1; }
+          pnpm -s exec playwright install --with-deps chromium
+      - name: App no ar (worker e scheduler parados)
+        env:
+          APP_NAME: "Nexio CRM"
+          APP_ACCENT_HEX: "#8020e7"
+        run: |
+          nohup node --env-file=.env.e2e node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3460 > "$RUNNER_TEMP/log/app.log" 2>&1 &
+          for i in $(seq 1 60); do curl -fs -o /dev/null "$CURSO_URL/login" && exit 0; sleep 2; done
+          echo "app nao respondeu"; exit 1
+      - name: Licoes
+        if: matrix.parte != 'jornadas'
+        env:
+          PARTE: ${{ matrix.parte }}
+        run: |
+          falhou=0; i=0
+          for m in $(ls curso/licoes | sed 's/\.json$//' | sort); do
+            if [ $((i % 8)) -eq "$PARTE" ]; then
+              echo "## $m"
+              CURSO_ANTES_DA_LICAO="pnpm -s exec tsx --env-file=.env.e2e curso/semear-demonstracao.ts $m >/dev/null" \
+                pnpm -s exec tsx --env-file=.env.e2e curso/capturar.ts "$m" || { falhou=1; echo "::warning::falha em $m"; }
+            fi
+            i=$((i+1))
+          done
+          exit $falhou
+      - name: Jornadas
+        if: matrix.parte == 'jornadas'
+        run: |
+          pnpm -s exec tsx --env-file=.env.e2e curso/semear-demonstracao.ts > /dev/null
+          LAN=$(hostname -I | tr ' ' '\n' | grep -E '^(10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.)' | head -1)
+          CURSO_FONTE_HOST="$LAN" CURSO_FONTE_PORT=54322 pnpm -s exec tsx --env-file=.env.e2e curso/preparar-fonte-loja.ts
+          pnpm -s exec tsx --env-file=.env.e2e curso/capturar-jornadas.ts
+      - name: Guardar fotos (sem contas, sessoes nem .env)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: parte-${{ matrix.parte }}
+          if-no-files-found: ignore
+          include-hidden-files: false
+          retention-days: 7
+          # sem falha-*.jpg nem capturas de api-tokens cuja chave nao foi revogada:
+          # o manifesto marca a falha e o montar recusa
+          path: |
+            curso/saida/capturas.json
+            curso/saida/capturas/*.jpg
+  montar:
+    needs: capturar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/preparar-node
+      - uses: actions/download-artifact@v7
+        with: { pattern: "parte-*", path: partes }
+      - name: Juntar manifestos sem esconder falhas
+        run: |
+          cat > "$RUNNER_TEMP/juntar.cjs" <<'J'
+          const fs = require("fs"), p = require("path");
+          const total = { largura: 1440, altura: 900, capturas: {}, falhas: [] };
+          fs.mkdirSync("curso/saida/capturas", { recursive: true });
+          for (const x of ["0", "1", "2", "3", "4", "5", "6", "7", "jornadas"]) {
+            const r = p.join("partes", "parte-" + x);
+            if (!fs.existsSync(p.join(r, "capturas.json"))) throw new Error("faltou a parte " + x);
+            const m = JSON.parse(fs.readFileSync(p.join(r, "capturas.json"), "utf8"));
+            Object.assign(total.capturas, m.capturas);
+            total.falhas.push(...(m.falhas || []));
+            const f = p.join(r, "capturas");
+            if (fs.existsSync(f)) for (const a of fs.readdirSync(f)) fs.copyFileSync(p.join(f, a), p.join("curso/saida/capturas", a));
+          }
+          fs.writeFileSync("curso/saida/capturas.json", JSON.stringify(total, null, 2));
+          console.log(Object.keys(total.capturas).length, "fotos;", total.falhas.length, "falhas");
+          for (const x of total.falhas) console.log("FALHA", x);
+          J
+          node "$RUNNER_TEMP/juntar.cjs"
+      - name: Montar (o proprio montar.ts recusa falha ou foto ausente)
+        run: CURSO_BASE=/cursos/ pnpm -s exec tsx curso/montar.ts
+      - name: Pasta final
+        run: |
+          mkdir -p site/capturas
+          cp curso/saida/index.html site/
+          grep -oE '/cursos/capturas/[A-Za-z0-9_.-]+\.jpg' site/index.html | sort -u | sed 's#.*/##' | while read -r f; do cp "curso/saida/capturas/$f" site/capturas/; done
+          echo "mencoes a DeskComm no HTML: $(grep -oi deskcomm site/index.html | wc -l)"
+          ls site/capturas | wc -l
+          du -sh site
+      - uses: actions/upload-artifact@v7
+        with: { name: site, path: site, if-no-files-found: error, retention-days: 14 }
