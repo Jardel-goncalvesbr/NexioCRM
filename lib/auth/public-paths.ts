@@ -309,7 +309,11 @@ export const PUBLIC_PATHS: RegExp[] = [
   // exigir sessão para LER o que se está aceitando inverte a ordem. Âncorado nos
   // dois nomes de propósito: `/^\/legal/` deixaria qualquer sub-path futuro
   // nascer público de carona.
-  /^\/legal\/(terms|privacy)$/,
+  //
+  // Fork NexioCRM: `exclusao-de-dados` entra pelo mesmo motivo — quem pede a
+  // exclusão (LGPD; exigência da Meta para apps com login/API dela) não tem
+  // conta no sistema. Nome exato, nunca prefixo.
+  /^\/legal\/(terms|privacy|exclusao-de-dados)$/,
 ];
 
 export function isPublicPath(pathname: string): boolean {

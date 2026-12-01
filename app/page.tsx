@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { VitrineComercial } from "@/components/marketing/nexio/VitrineComercial";
+import { vitrineComercialAtiva } from "@/components/marketing/nexio/conteudo";
 import { marcaDaSaida } from "@/lib/branding/saida";
 import { emailDeSuporte } from "@/lib/branding/saida";
 import { idiomaDoVisitante } from "@/lib/i18n/idiomaAnonimo";
@@ -89,6 +91,13 @@ export default async function HomePage() {
   const logo = marca.logoDarkUrl || marca.logoUrl;
   const inicial = Array.from(marca.nome.trim())[0]?.toUpperCase() ?? "";
   const ano = new Date().getFullYear();
+
+  // Fork NexioCRM: vitrine comercial própria (planos, implantação, FAQ). Mesma
+  // marca, mesmos contatos da instalação e mesmos links legais desta página.
+  // Desliga em `components/marketing/nexio/conteudo.ts`.
+  if (vitrineComercialAtiva) {
+    return <VitrineComercial marca={marca} whatsapp={whatsapp} email={email} ano={ano} />;
+  }
 
   const conhecer = whatsapp
     ? linkDoWhatsapp(whatsapp, `${t("Olá! Quero conhecer o")} ${marca.nome}.`)
