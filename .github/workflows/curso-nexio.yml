@@ -57,15 +57,31 @@ jobs:
         env:
           PARTE: ${{ matrix.parte }}
         run: |
-          falhou=0; i=0
+          falhou=0; i=0; resumo=""
+          rodar() {
+            CURSO_ANTES_DA_LICAO="pnpm -s exec tsx --env-file=.env.e2e curso/semear-demonstracao.ts $1 >/dev/null" \
+              pnpm -s exec tsx --env-file=.env.e2e curso/capturar.ts "$1" 2>&1 | tee "$RUNNER_TEMP/log/mod.log"
+            return "${PIPESTATUS[0]}"
+          }
           for m in $(ls curso/licoes | sed 's/\.json$//' | sort); do
             if [ $((i % 8)) -eq "$PARTE" ]; then
               echo "## $m"
-              CURSO_ANTES_DA_LICAO="pnpm -s exec tsx --env-file=.env.e2e curso/semear-demonstracao.ts $m >/dev/null" \
-                pnpm -s exec tsx --env-file=.env.e2e curso/capturar.ts "$m" || { falhou=1; echo "::warning::falha em $m"; }
+              # repete o modulo INTEIRO, com a semente restaurada; nunca so a foto que faltou
+              if ! rodar "$m"; then
+                a=$(grep -E '^FALHA|[Ee]rro|recusa' "$RUNNER_TEMP/log/mod.log" | head -8 || true)
+                [ -n "$a" ] || a=$(tail -3 "$RUNNER_TEMP/log/mod.log")
+                echo "## $m (repeticao)"
+                if rodar "$m"; then resumo="$resumo%0A[passou na repeticao] $m"
+                else
+                  b=$(grep -E '^FALHA|[Ee]rro|recusa' "$RUNNER_TEMP/log/mod.log" | head -8 || true)
+                  [ -n "$b" ] || b=$(tail -3 "$RUNNER_TEMP/log/mod.log")
+                  falhou=1; resumo="$resumo%0A[FALHOU 2x] $m%0A1a: ${a//$'\n'/%0A}%0A2a: ${b//$'\n'/%0A}"
+                fi
+              fi
             fi
             i=$((i+1))
           done
+          [ -z "$resumo" ] || echo "::warning title=parte $PARTE::${resumo}"
           exit $falhou
       - name: Jornadas
         if: matrix.parte == 'jornadas'
