@@ -50,3 +50,9 @@ O schema vem de `supabase/baseline.sql` da própria `main`, então código e ban
 
 ## Atualizar para uma versão nova do DeskcommCRM
 Traga a tag do projeto original para a `main` (`git fetch upstream tag vX.Y.Z && git merge vX.Y.Z`), faça push, espere as imagens e reimplante. Depois rode `versao-do-rodape.sql` com o número novo para o rodapé mostrar a versão.
+
+## Atualizar o CRM na VPS (lições de 01/12/2026)
+
+- **Imagem e schema andam juntos.** As imagens usam `:main`, mas o `BASELINE_URL` do serviço `banco` é fixo numa versão. Ao sincronizar com uma versão nova do DeskcommCRM, troque o número no `BASELINE_URL` também; senão o app novo sobe com o banco antigo (foi o que deu `column channel_sessions.webchat_public_key does not exist` na v1.129.0).
+- **Não use link do GitHub como "Compose a partir de URL".** A Hostinger clona o repositório e usa o `docker-compose.yml` da **raiz** (o de desenvolvimento), ignorando o caminho do link. Cole o conteúdo de `docker-compose.vps.yml` direto no Gerenciador Docker (ele cabe no limite de 8192 caracteres).
+- O serviço `banco` agora imprime os erros da reaplicação do schema no log (`erros na reaplicacao: ... nenhum`). Confira essa linha depois de cada atualização.
