@@ -40,13 +40,16 @@ describe("isPublicPath", () => {
   it("libera os documentos legais — o aceite acontece antes de existir conta", () => {
     expect(isPublicPath("/legal/terms")).toBe(true);
     expect(isPublicPath("/legal/privacy")).toBe(true);
+    // Fork NexioCRM: quem pede exclusão de dados não tem conta.
+    expect(isPublicPath("/legal/exclusao-de-dados")).toBe(true);
   });
 
-  it("e só esses dois: /legal não é um portão aberto", () => {
+  it("e só esses: /legal não é um portão aberto", () => {
     // Entrada larga aqui é furo de auth em toda a aplicação, não só nesta tela.
     expect(isPublicPath("/legal")).toBe(false);
     expect(isPublicPath("/legal/terms/interno")).toBe(false);
     expect(isPublicPath("/legal/qualquer-outra")).toBe(false);
+    expect(isPublicPath("/legal/exclusao-de-dados/interno")).toBe(false);
   });
 
   /**
