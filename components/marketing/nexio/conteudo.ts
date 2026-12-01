@@ -16,6 +16,13 @@
  * DeskcommCRM original quase não encoste nestes arquivos.
  */
 
+export type Promocao = {
+  precoMensal: number;
+  texto: string;
+  /** Instante ISO com fuso. A partir dele o card volta sozinho ao preço normal. */
+  validaAte: string;
+};
+
 export type PlanoComercial = {
   id: "essencial" | "profissional" | "completo";
   nome: string;
@@ -24,6 +31,9 @@ export type PlanoComercial = {
   implantacao: number;
   destaque: boolean;
   itens: readonly string[];
+  /** Letra pequena abaixo dos itens. */
+  nota?: string;
+  promocao?: Promocao;
 };
 
 export type RecursoComercial = {
@@ -83,21 +93,27 @@ export const planos: readonly PlanoComercial[] = [
       "Treinamento da equipe",
       "Suporte prioritário",
     ],
+    promocao: {
+      precoMensal: 199,
+      texto: "Natal: R$ 199/mês nos 12 primeiros meses, sem fidelidade. Até 24/12.",
+      validaAte: "2026-12-24T23:59:59-03:00",
+    },
   },
   {
     id: "completo",
     nome: "Completo",
     paraQuem: "Para integrar o atendimento ao resto da operação",
-    mensalidade: 499,
-    implantacao: 999,
+    mensalidade: 599,
+    implantacao: 1499,
     destaque: false,
     itens: [
       "Tudo do Profissional",
-      "Automações sob medida (n8n)",
-      "Integração com seu site ou loja virtual",
-      "Relatório mensal do atendimento",
-      "Suporte prioritário",
+      "Até 3 automações sob medida (n8n) na implantação",
+      "1 integração com site ou loja",
+      "1 automação nova ou ajuste por mês",
+      "Relatório mensal",
     ],
+    nota: "Automações extras a partir de R$ 297.",
   },
 ];
 
@@ -344,6 +360,15 @@ export function perguntasFrequentes(t: (texto: string) => string): readonly Perg
       ),
     },
   ];
+}
+
+/**
+ * A promoção do plano, só enquanto `agora` for anterior a `validaAte`. Data
+ * inválida também devolve `null`: na dúvida vale o preço normal.
+ */
+export function promocaoVigente(plano: PlanoComercial, agora: Date): Promocao | null {
+  const { promocao } = plano;
+  return promocao && agora.getTime() < Date.parse(promocao.validaAte) ? promocao : null;
 }
 
 /** R$ 199 — sem centavos, porque todos os preços da vitrine são inteiros. */

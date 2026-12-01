@@ -254,9 +254,17 @@ export const TEXTOS_VITRINE_NEXIO = {
     es: "Para integrar la atención con el resto de la operación",
   },
   "Tudo do Profissional": { es: "Todo lo del Profesional" },
-  "Automações sob medida (n8n)": { es: "Automatizaciones a medida (n8n)" },
-  "Integração com seu site ou loja virtual": { es: "Integración con tu sitio o tienda en línea" },
-  "Relatório mensal do atendimento": { es: "Informe mensual de la atención" },
+  "Até 3 automações sob medida (n8n) na implantação": {
+    es: "Hasta 3 automatizaciones a medida (n8n) en la implementación",
+  },
+  "1 integração com site ou loja": { es: "1 integración con sitio o tienda" },
+  "1 automação nova ou ajuste por mês": { es: "1 automatización nueva o ajuste por mes" },
+  "Relatório mensal": { es: "Informe mensual" },
+  "Automações extras a partir de R$ 297.": { es: "Automatizaciones extra desde R$ 297." },
+  "Natal: R$ 199/mês nos 12 primeiros meses, sem fidelidade. Até 24/12.": {
+    es: "Navidad: R$ 199/mes durante los primeros 12 meses, sin permanencia. Hasta el 24/12.",
+  },
+  "Preço normal:": { es: "Precio normal:" },
   "Uma IA que conhece o seu negócio": { es: "Una IA que conoce tu negocio" },
   "O agente responde com base nas informações que você aprova: serviços, preços, horários e políticas. Fora do roteiro, ele passa para um atendente.":
     {

@@ -611,6 +611,23 @@
   color: var(--vc-suave);
   font-weight: 500;
 }
+.vc-promoSelo {
+  align-self: flex-start;
+  background: color-mix(in srgb, var(--vc-breve) 16%, transparent);
+  border: 1px solid var(--vc-breve);
+  color: var(--vc-breve);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+.vc-precoAntigo {
+  color: var(--vc-suave);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
 .vc-implantacaoValor {
   color: var(--vc-suave);
   font-size: 0.88rem;
@@ -635,6 +652,11 @@
   left: 0;
   color: var(--vc-ok);
   font-weight: 800;
+}
+.vc-planoNota {
+  color: var(--vc-suave);
+  font-size: 0.8rem;
+  margin: -10px 0 20px;
 }
 .vc-plano .vc-btn {
   width: 100%;
