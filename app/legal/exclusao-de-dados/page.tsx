@@ -4,10 +4,9 @@ import Link from "next/link";
 import { operadorComercial } from "@/components/marketing/nexio/conteudo";
 import { emailDeSuporte } from "@/lib/branding/saida";
 import { traduzir } from "@/lib/i18n/dicionario";
-import { idiomaDoVisitante } from "@/lib/i18n/idiomaAnonimo";
+import type { Idioma } from "@/lib/i18n/idiomas";
 import { valorDaInstalacao } from "@/lib/instalacao/config";
 import { resolverOperador } from "@/lib/legal/operador";
-import { createClient } from "@/lib/supabase/server";
 
 /**
  * Fork NexioCRM: página pública de Exclusão de Dados (LGPD).
@@ -20,8 +19,8 @@ import { createClient } from "@/lib/supabase/server";
  * contatos vêm da instalação (`SUPPORT_EMAIL` e `SUPPORT_WHATSAPP`). Contato
  * vazio esconde o botão, em vez de cair num endereço fixo no código.
  *
- * Textos por `t()`; o espanhol mora em `lib/i18n/vitrine-nexio.ts`. Idioma
- * resolvido como em `privacy/page.tsx` (rota pública, sessão opcional).
+ * Textos por `t()` (o espanhol mora em `lib/i18n/vitrine-nexio.ts`), mas a
+ * página renderiza sempre em português, por decisão do operador.
  *
  * O prazo de 15 dias segue o SLA de redação da doutrina LGPD do repositório
  * (redact executado em D+15).
@@ -39,13 +38,9 @@ export default async function ExclusaoDeDadosPage() {
   const op = await resolverOperador();
   const email = await emailDeSuporte();
   const whatsapp = numeroDeWhatsapp((await valorDaInstalacao("SUPPORT_WHATSAPP")).valor);
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const idioma = await idiomaDoVisitante(
-    (user?.user_metadata?.locale as string | undefined) ?? null,
-  );
+  // Sempre em português, por decisão do operador (público brasileiro). As
+  // chaves seguem em `t()` porque o guarda de i18n do repositório as cobra.
+  const idioma: Idioma = "pt-BR";
   const t = (texto: string) => traduzir(texto, idioma);
   // `{sistema}` e `{operador}` entram DEPOIS da tradução, como em `avisos-da-central`.
   const assunto = encodeURIComponent(

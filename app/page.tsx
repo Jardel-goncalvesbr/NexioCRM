@@ -94,10 +94,13 @@ export default async function HomePage() {
 
   // Fork NexioCRM: vitrine comercial própria (planos, implantação, FAQ). Mesma
   // marca, mesmos contatos da instalação e mesmos links legais desta página.
-  // Desliga em `components/marketing/nexio/conteudo.ts`.
+  // Desliga em `components/marketing/nexio/conteudo.ts`. Sempre em português,
+  // por decisão do operador: o público é brasileiro, qualquer que seja o
+  // idioma do navegador. As chaves seguem em `t()` (com espanhol no
+  // dicionário) porque o guarda de i18n do repositório as cobra.
   if (vitrineComercialAtiva) {
     return (
-      <VitrineComercial marca={marca} whatsapp={whatsapp} email={email} ano={ano} idioma={idioma} />
+      <VitrineComercial marca={marca} whatsapp={whatsapp} email={email} ano={ano} idioma="pt-BR" />
     );
   }
 
