@@ -1,0 +1,213 @@
+# Nexio CRM: compose da VPS em operação (cabe no limite de 8192 caracteres da API da Hostinger).
+# Instalação nova: use docker-compose.yml. Atualização: troque v1.129.0 no BASELINE_URL e cole este arquivo.
+x-logging: &logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+x-crm-env: &crm-env
+  NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+  SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+  SUPABASE_DB_URL: ${SUPABASE_DB_URL}
+  SUPABASE_DB_ADMIN_URL: ""
+  DOMAIN: crm.nexiodigital.com.br
+  NEXT_PUBLIC_APP_URL: https://crm.nexiodigital.com.br
+  NEXT_PUBLIC_ADMIN_URL: https://crm.nexiodigital.com.br
+  WAHA_API_BASE_URL: http://waha:3000
+  WAHA_WEBHOOK_BASE_URL: http://app:3000
+  WHATSAPP_RESTART_ALL_SESSIONS: "True"
+  UPSTASH_REDIS_REST_URL: http://srh:80
+  NODE_ENV: production
+  NUVEMSHOP_ENABLED: "false"
+  INTERNAL_AGENT_RUN_STUB: "false"
+  AGENT_DISPATCH_CONSUMER: engine
+  SHUTDOWN_GRACE_MS: "30000"
+  EVENT_LOG_WORKER_DRAINS: "true"
+  APP_NAME: Nexio CRM
+  APP_LOGO_URL: https://nexiodigital.com.br/wp-content/themes/nexio-digital-elementor/assets/logo-mark.png
+  APP_ACCENT_HEX: "#8020e7"
+  SUPPORT_EMAIL: contato@nexiodigital.com.br
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+services:
+  segredos:
+    image: alpine:3.20
+    restart: "no"
+    volumes:
+      - crm_segredos:/segredos
+    command: ["/bin/sh","-c","test -s /segredos/env && chmod 644 /segredos/env && echo 'segredos ja existem' || { echo 'ERRO: /segredos/env ausente (instalacao nova: use deploy/hostinger/docker-compose.yml)'; exit 1; }"]
+    logging: *logs
+    networks: [interna]
+  banco:
+    image: postgres:17-alpine
+    restart: "no"
+    depends_on:
+      segredos:
+        condition: service_completed_successfully
+    environment:
+      SUPABASE_DB_URL: ${SUPABASE_DB_URL}
+      BASELINE_URL: https://raw.githubusercontent.com/melgarafael/DeskcommCRM/v1.129.0/supabase/baseline.sql
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        DB="$$SUPABASE_DB_URL"
+        echo "baixando schema..."
+        wget -qO /tmp/baseline.sql "$$BASELINE_URL"
+        psql "$$DB" -v ON_ERROR_STOP=1 -q -c "create extension if not exists vector with schema public; create extension if not exists citext with schema public; create extension if not exists pg_trgm with schema public;"
+        TEM=$$(psql "$$DB" -tAc "select 1 from information_schema.tables where table_schema='public' and table_name='organizations' limit 1" | tr -d '[:space:]')
+        if [ "$$TEM" = "1" ]; then
+          echo "schema ja existe: reaplicando em modo atualizacao"
+          psql "$$DB" -q -f /tmp/baseline.sql > /tmp/apply.log 2>&1 || true
+          echo "erros na reaplicacao (o modo atualizacao segue mesmo com erro):"; grep -m 20 'ERROR' /tmp/apply.log || echo "nenhum"
+        else
+          echo "aplicando schema (leva alguns minutos)..."
+          if ! psql "$$DB" -v ON_ERROR_STOP=1 -q -f /tmp/baseline.sql > /tmp/apply.log 2>&1; then
+            echo "ERRO ao aplicar o schema:"; tail -30 /tmp/apply.log; exit 1
+          fi
+        fi
+        echo "schema ok"
+    logging: *logs
+    networks: [interna]
+  app:
+    image: ghcr.io/jardel-goncalvesbr/deskcommcrm:main
+    pull_policy: always
+    restart: unless-stopped
+    mem_limit: 768m
+    depends_on:
+      banco:
+        condition: service_completed_successfully
+      srh:
+        condition: service_started
+      waha:
+        condition: service_started
+    environment: *crm-env
+    volumes:
+      - crm_segredos:/segredos:ro
+    command: ["/bin/sh", "-c", "set -a; . /segredos/env; set +a; exec node server.js"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(3000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 40s
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.nexiocrm.rule=Host(`crm.nexiodigital.com.br`)
+      - traefik.http.routers.nexiocrm.entrypoints=websecure
+      - traefik.http.routers.nexiocrm.tls.certresolver=le
+      - traefik.http.routers.nexiocrm.middlewares=nexiocrm-gzip
+      - traefik.http.middlewares.nexiocrm-gzip.compress=true
+      - traefik.http.services.nexiocrm.loadbalancer.server.port=3000
+      - traefik.http.routers.nexiocrm-waha-block.rule=Host(`crm.nexiodigital.com.br`) && PathPrefix(`/api/v1/webhooks/waha`)
+      - traefik.http.routers.nexiocrm-waha-block.entrypoints=websecure
+      - traefik.http.routers.nexiocrm-waha-block.tls.certresolver=le
+      - traefik.http.routers.nexiocrm-waha-block.priority=1000
+      - traefik.http.routers.nexiocrm-waha-block.middlewares=nexiocrm-deny
+      - traefik.http.middlewares.nexiocrm-deny.ipallowlist.sourcerange=127.0.0.1/32
+      - traefik.http.routers.nexiocrm-waha-block.service=nexiocrm
+    logging: *logs
+    networks: [interna, proxy]
+  worker:
+    image: ghcr.io/jardel-goncalvesbr/deskcomm-worker:main
+    pull_policy: always
+    restart: unless-stopped
+    mem_limit: 512m
+    stop_grace_period: 40s
+    depends_on:
+      banco:
+        condition: service_completed_successfully
+    environment: *crm-env
+    volumes:
+      - crm_segredos:/segredos:ro
+    command: ["/bin/sh", "-c", "set -a; . /segredos/env; set +a; exec node --import tsx workers/agent-worker/main.ts"]
+    logging: *logs
+    networks: [interna]
+  scheduler:
+    image: ghcr.io/jardel-goncalvesbr/deskcomm-scheduler:main
+    pull_policy: always
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      TZ: UTC
+    volumes:
+      - crm_segredos:/segredos:ro
+    command: ["/bin/sh", "-c", "set -a; . /segredos/env; set +a; exec /usr/local/bin/entrypoint.sh"]
+    logging: *logs
+    networks: [interna]
+  waha:
+    image: devlikeapro/waha:latest-2026.10.1
+    restart: unless-stopped
+    mem_limit: 1280m
+    depends_on:
+      segredos:
+        condition: service_completed_successfully
+    environment:
+      WHATSAPP_HOOK_URL: http://app:3000/api/v1/webhooks/waha
+      WHATSAPP_HOOK_EVENTS: "message.any,message.ack,message.edited,message.revoked,message.reaction,session.status,state.change"
+      WHATSAPP_DEFAULT_ENGINE: NOWEB
+      WAHA_DASHBOARD_ENABLED: "false"
+      WHATSAPP_SWAGGER_ENABLED: "false"
+      WHATSAPP_RESTART_ALL_SESSIONS: "True"
+    volumes:
+      - crm_segredos:/segredos:ro
+      - crm_waha_sessions:/app/.sessions
+      - crm_waha_media:/app/.media
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -a; . /segredos/env; set +a
+        export WAHA_API_KEY="sha512:$$WAHA_API_KEY_SHA512"
+        export WHATSAPP_HOOK_HMAC_KEY="$$WAHA_HMAC_SECRET"
+        exec /entrypoint.sh
+    logging: *logs
+    networks: [interna]
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    logging: *logs
+    networks: [interna]
+  srh:
+    image: hiett/serverless-redis-http@sha256:5b0bb9239fce53abf87b2018a7a0deb9ec7bd900c5360738fe5fbeeb426f9150
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+      segredos:
+        condition: service_completed_successfully
+    environment:
+      SRH_MODE: env
+      SRH_CONNECTION_STRING: redis://redis:6379
+    volumes:
+      - crm_segredos:/segredos:ro
+    command: ["/bin/sh", "-c", "set -a; . /segredos/env; set +a; exec _build/prod/rel/prod/bin/prod start"]
+    logging: *logs
+    networks: [interna]
+volumes:
+  crm_segredos:
+    name: crm_segredos
+    external: true
+  crm_waha_sessions:
+    name: crm_waha_sessions
+    external: true
+  crm_waha_media:
+    name: crm_waha_media
+    external: true
+networks:
+  interna:
+    driver: bridge
+  proxy:
+    external: true

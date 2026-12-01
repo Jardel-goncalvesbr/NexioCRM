@@ -1,7 +1,7 @@
 # Nexio CRM: implantação na VPS Hostinger pelo Gerenciador Docker (Compose a partir de URL).
 #
 # Pré-requisito: o projeto "nexio" (Traefik + n8n + WAHA) já rodando na mesma VPS.
-# O CRM publica em https://crm.nexiodigital.com.br pelo Traefik desse projeto (rede nexio_default).
+# O CRM publica em https://crm.nexiodigital.com.br pelo Traefik da VPS (rede externa `proxy`, projeto `traefik`).
 #
 # NENHUMA SENHA FICA NESTE ARQUIVO.
 #  - Segredos internos: gerados no 1º start pelo serviço "segredos" e guardados no volume crm_segredos.
@@ -99,7 +99,8 @@ services:
       SUPABASE_DB_URL: ${SUPABASE_DB_URL}
       OWNER_EMAIL: ${OWNER_EMAIL}
       OWNER_PASSWORD: ${OWNER_PASSWORD:-}
-      BASELINE_URL: https://raw.githubusercontent.com/Jardel-goncalvesbr/NexioCRM/main/supabase/baseline.sql
+      # Schema fixo na MESMA versão das imagens. Ao atualizar o CRM, troque o número aqui também.
+      BASELINE_URL: https://raw.githubusercontent.com/melgarafael/DeskcommCRM/v1.129.0/supabase/baseline.sql
     command:
       - /bin/sh
       - -c
@@ -113,6 +114,7 @@ services:
         if [ "$$TEM" = "1" ]; then
           echo "schema ja existe: reaplicando em modo atualizacao"
           psql "$$DB" -q -f /tmp/baseline.sql > /tmp/apply.log 2>&1 || true
+          echo "erros na reaplicacao (o modo atualizacao segue mesmo com erro):"; grep -m 20 'ERROR' /tmp/apply.log || echo "nenhum"
         else
           echo "aplicando schema (leva alguns minutos)..."
           if ! psql "$$DB" -v ON_ERROR_STOP=1 -q -f /tmp/baseline.sql > /tmp/apply.log 2>&1; then
@@ -181,7 +183,7 @@ services:
       start_period: 40s
     labels:
       - traefik.enable=true
-      - traefik.docker.network=nexio_default
+      - traefik.docker.network=proxy
       - traefik.http.routers.nexiocrm.rule=Host(`crm.nexiodigital.com.br`)
       - traefik.http.routers.nexiocrm.entrypoints=websecure
       - traefik.http.routers.nexiocrm.tls.certresolver=le
@@ -197,7 +199,7 @@ services:
       - traefik.http.middlewares.nexiocrm-deny.ipallowlist.sourcerange=127.0.0.1/32
       - traefik.http.routers.nexiocrm-waha-block.service=nexiocrm
     logging: *logs
-    networks: [interna, nexio_default]
+    networks: [interna, proxy]
 
   worker:
     image: ghcr.io/jardel-goncalvesbr/deskcomm-worker:main
@@ -231,7 +233,7 @@ services:
     networks: [interna]
 
   waha:
-    image: devlikeapro/waha:latest-2026.7.2
+    image: devlikeapro/waha:latest-2026.10.1
     restart: unless-stopped
     mem_limit: 1280m
     depends_on:
@@ -290,11 +292,17 @@ services:
 
 volumes:
   crm_segredos:
+    name: crm_segredos
+    external: true
   crm_waha_sessions:
+    name: crm_waha_sessions
+    external: true
   crm_waha_media:
+    name: crm_waha_media
+    external: true
 
 networks:
   interna:
     driver: bridge
-  nexio_default:
+  proxy:
     external: true
