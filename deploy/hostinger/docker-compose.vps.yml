@@ -142,7 +142,7 @@ services:
     logging: *logs
     networks: [interna]
   waha:
-    image: devlikeapro/waha:latest-2026.7.2
+    image: devlikeapro/waha:latest-2026.10.1
     restart: unless-stopped
     mem_limit: 1280m
     depends_on:
