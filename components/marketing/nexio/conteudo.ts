@@ -274,58 +274,74 @@ export const seguranca: readonly ItemSimples[] = [
   },
 ];
 
-/** Gera as perguntas com os preços atuais, para FAQ e planos nunca divergirem. */
-export function perguntasFrequentes(): readonly Pergunta[] {
+/**
+ * Gera as perguntas com os preços atuais, para FAQ e planos nunca divergirem.
+ * Recebe o `t()` da tela: os preços entram nos `{marcadores}` DEPOIS da
+ * tradução, como em `lib/i18n/avisos-da-central.ts`.
+ */
+export function perguntasFrequentes(t: (texto: string) => string): readonly Pergunta[] {
   const menorMensalidade = Math.min(...planos.map((p) => p.mensalidade));
   const menorImplantacao = Math.min(...planos.map((p) => p.implantacao));
   return [
     {
-      pergunta: "Quanto custa no total?",
-      resposta: `Você paga a mensalidade do plano (a partir de ${reais(menorMensalidade)}), a implantação uma única vez (a partir de ${reais(menorImplantacao)}) e o consumo de IA direto ao provedor. Não existe cobrança por atendente.`,
+      pergunta: t("Quanto custa no total?"),
+      resposta: t(
+        "Você paga a mensalidade do plano (a partir de {mensalidade}), a implantação uma única vez (a partir de {implantacao}) e o consumo de IA direto ao provedor. Não existe cobrança por atendente.",
+      )
+        .replaceAll("{mensalidade}", reais(menorMensalidade))
+        .replaceAll("{implantacao}", reais(menorImplantacao)),
     },
     {
-      pergunta: "Quanto gasto com a IA por mês?",
-      resposta:
+      pergunta: t("Quanto gasto com a IA por mês?"),
+      resposta: t(
         "Depende do volume de conversas e do modelo escolhido. Com modelos econômicos, cada resposta custa em geral alguns centavos. Na demonstração, estimamos o valor com base no seu volume de atendimento.",
+      ),
     },
     {
-      pergunta: "Preciso entender de tecnologia?",
-      resposta:
+      pergunta: t("Preciso entender de tecnologia?"),
+      resposta: t(
         "Não. A implantação é feita pela nossa equipe: conectamos o WhatsApp, montamos a base de informações da IA e treinamos sua equipe.",
+      ),
     },
     {
-      pergunta: "Funciona com o WhatsApp que eu já uso?",
-      resposta:
+      pergunta: t("Funciona com o WhatsApp que eu já uso?"),
+      resposta: t(
         "Sim. A conexão é feita por QR Code, do mesmo jeito que o WhatsApp Web, e você mantém seu número.",
+      ),
     },
     {
-      pergunta: "E se a IA responder algo errado?",
-      resposta:
+      pergunta: t("E se a IA responder algo errado?"),
+      resposta: t(
         "O agente responde com base nas informações que você aprova. Quando a pergunta foge do que está cadastrado, ele passa a conversa para um atendente. E você pode acompanhar e ajustar as respostas a qualquer momento.",
+      ),
     },
     {
-      pergunta: "Corro risco de ter o número bloqueado?",
-      resposta:
+      pergunta: t("Corro risco de ter o número bloqueado?"),
+      resposta: t(
         "Nenhuma ferramenta conectada ao WhatsApp elimina esse risco por completo. Para reduzir, o sistema respeita horários de envio e a nossa equipe orienta boas práticas, como evitar disparos em massa para quem não pediu contato.",
+      ),
     },
     {
-      pergunta: "Quantas pessoas podem atender?",
-      resposta: "Quantas você quiser. Todos os planos têm atendentes ilimitados.",
+      pergunta: t("Quantas pessoas podem atender?"),
+      resposta: t("Quantas você quiser. Todos os planos têm atendentes ilimitados."),
     },
     {
-      pergunta: "Onde ficam meus dados?",
-      resposta:
+      pergunta: t("Onde ficam meus dados?"),
+      resposta: t(
         "Em servidores no Brasil. Cada empresa tem seus dados separados e o tratamento segue a LGPD.",
+      ),
     },
     {
-      pergunta: "Tem fidelidade? Como cancelo?",
-      resposta:
+      pergunta: t("Tem fidelidade? Como cancelo?"),
+      resposta: t(
         "Não tem fidelidade. Os planos são mensais e você pode cancelar quando quiser, avisando pelo WhatsApp. O acesso continua até o fim do mês já pago.",
+      ),
     },
     {
-      pergunta: "Quanto tempo leva a implantação?",
-      resposta:
+      pergunta: t("Quanto tempo leva a implantação?"),
+      resposta: t(
         "Depende do plano e de quanto material você já tem pronto. Na demonstração, passamos o prazo para o seu caso.",
+      ),
     },
   ];
 }

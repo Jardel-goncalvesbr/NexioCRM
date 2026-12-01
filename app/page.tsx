@@ -96,7 +96,9 @@ export default async function HomePage() {
   // marca, mesmos contatos da instalação e mesmos links legais desta página.
   // Desliga em `components/marketing/nexio/conteudo.ts`.
   if (vitrineComercialAtiva) {
-    return <VitrineComercial marca={marca} whatsapp={whatsapp} email={email} ano={ano} />;
+    return (
+      <VitrineComercial marca={marca} whatsapp={whatsapp} email={email} ano={ano} idioma={idioma} />
+    );
   }
 
   const conhecer = whatsapp

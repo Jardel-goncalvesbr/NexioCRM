@@ -18,6 +18,7 @@ function montar(contato: { whatsapp?: string | null; email?: string } = {}) {
       whatsapp={contato.whatsapp ?? null}
       email={contato.email ?? ""}
       ano={2026}
+      idioma="pt-BR"
     />,
   );
 }
@@ -34,7 +35,9 @@ describe("VitrineComercial — planos", () => {
 
   it("o FAQ cita o menor preço dos planos, sem número escrito à mão", () => {
     const menor = Math.min(...planos.map((p) => p.mensalidade));
-    const custo = perguntasFrequentes().find((p) => p.pergunta === "Quanto custa no total?");
+    const custo = perguntasFrequentes((x) => x).find(
+      (p) => p.pergunta === "Quanto custa no total?",
+    );
     expect(custo?.resposta).toContain(reais(menor));
   });
 

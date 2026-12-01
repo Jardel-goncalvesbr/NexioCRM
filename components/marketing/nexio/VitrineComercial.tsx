@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 
 import type { MarcaDeSaida } from "@/lib/branding/saida";
+import { traduzir } from "@/lib/i18n/dicionario";
+import type { Idioma } from "@/lib/i18n/idiomas";
 
 import { AbasDoProduto } from "./AbasDoProduto";
 import {
@@ -30,7 +32,8 @@ import "./vitrine-comercial.css";
  * - Política de Privacidade, Termos de Uso e Entrar sempre presentes;
  * - a seção "Dados do Google", exigida pela verificação do OAuth do Google;
  * - contato vazio na instalação esconde o botão (nenhum `wa.me` nem `mailto:`
- *   de um número fixo no código).
+ *   de um número fixo no código);
+ * - todo texto passa por `t()`; o espanhol mora em `lib/i18n/vitrine-nexio.ts`.
  */
 
 type Props = {
@@ -39,6 +42,8 @@ type Props = {
   whatsapp: string | null;
   email: string;
   ano: number;
+  /** Idioma do visitante; `pt-BR` devolve o texto original byte a byte. */
+  idioma: Idioma;
 };
 
 function linkDoWhatsapp(numero: string, mensagem: string): string {
@@ -63,16 +68,25 @@ function Cabeca({ sobre, titulo, apoio }: { sobre: string; titulo: ReactNode; ap
   );
 }
 
-export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
+export function VitrineComercial({ marca, whatsapp, email, ano, idioma }: Props) {
+  const t = (texto: string) => traduzir(texto, idioma);
+  // `{marca}` (e `{plano}`) entram DEPOIS da tradução, como em `avisos-da-central`.
   const logo = marca.logoDarkUrl || marca.logoUrl;
   const inicial = Array.from(marca.nome.trim())[0]?.toUpperCase() ?? "";
   const zap = (mensagem: string) => (whatsapp ? linkDoWhatsapp(whatsapp, mensagem) : null);
 
-  const demonstracao = zap(`Olá! Quero agendar uma demonstração do ${marca.nome}.`);
-  const implantacao = zap(`Olá! Quero entender como funciona a implantação do ${marca.nome}.`);
-  const duvida = zap(`Olá! Tenho uma dúvida sobre o ${marca.nome}.`);
-  const flutuante = zap(`Olá! Vim pela página do ${marca.nome}.`);
-  const perguntas = perguntasFrequentes();
+  const demonstracao = zap(
+    t("Olá! Quero agendar uma demonstração do {marca}.").replaceAll("{marca}", marca.nome),
+  );
+  const implantacao = zap(
+    t("Olá! Quero entender como funciona a implantação do {marca}.").replaceAll(
+      "{marca}",
+      marca.nome,
+    ),
+  );
+  const duvida = zap(t("Olá! Tenho uma dúvida sobre o {marca}.").replaceAll("{marca}", marca.nome));
+  const flutuante = zap(t("Olá! Vim pela página do {marca}.").replaceAll("{marca}", marca.nome));
+  const perguntas = perguntasFrequentes(t);
 
   const estilo = {
     "--vc-acento": marca.accent,
@@ -111,9 +125,9 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
     <div className="vc-pagina" style={estilo}>
       {demonstracao ? (
         <div className="vc-barraDemo">
-          Demonstração ao vivo de 30 min pelo WhatsApp, com alguém da nossa equipe.{" "}
+          {t("Demonstração ao vivo de 30 min pelo WhatsApp, com alguém da nossa equipe.")}{" "}
           <a href={demonstracao} target="_blank" rel="noopener noreferrer">
-            Agendar agora
+            {t("Agendar agora")}
           </a>
         </div>
       ) : null}
@@ -123,16 +137,16 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
           <Link href="/" className="vc-logo" aria-label={marca.nome}>
             {logoDaMarca}
           </Link>
-          <nav className="vc-links" aria-label="Principal">
-            <a href="#produto">Produto</a>
-            <a href="#como-funciona">Como funciona</a>
-            <a href="#segmentos">Segmentos</a>
-            <a href="#planos">Planos</a>
-            <a href="#duvidas">Dúvidas</a>
+          <nav className="vc-links" aria-label={t("Principal")}>
+            <a href="#produto">{t("Produto")}</a>
+            <a href="#como-funciona">{t("Como funciona")}</a>
+            <a href="#segmentos">{t("Segmentos")}</a>
+            <a href="#planos">{t("Planos")}</a>
+            <a href="#duvidas">{t("Dúvidas")}</a>
           </nav>
           <div className="vc-navAcoes">
             <Link href="/login" className="vc-entrar">
-              Entrar
+              {t("Entrar")}
             </Link>
             {demonstracao ? (
               <a
@@ -141,7 +155,7 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Agendar demo
+                {t("Agendar demo")}
               </a>
             ) : null}
           </div>
@@ -152,26 +166,27 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
         <section className="vc-hero">
           <div className="vc-wrap vc-heroGrade">
             <div>
-              <span className="vc-sobre">CRM com IA para WhatsApp</span>
+              <span className="vc-sobre">{t("CRM com IA para WhatsApp")}</span>
               <h1 className="vc-marcaTitulo">{marca.nome}</h1>
               <p className="vc-titulo">
-                Nenhum cliente <span className="vc-gradiente">esperando no WhatsApp.</span>
+                {t("Nenhum cliente")}{" "}
+                <span className="vc-gradiente">{t("esperando no WhatsApp.")}</span>
               </p>
               <p className="vc-lead">
-                Agentes de IA respondem seus clientes a qualquer hora, com as informações do seu
-                negócio. Quando a conversa pede uma pessoa, sua equipe assume na mesma tela. E a
-                gente deixa tudo configurado para você.
+                {t(
+                  "Agentes de IA respondem seus clientes a qualquer hora, com as informações do seu negócio. Quando a conversa pede uma pessoa, sua equipe assume na mesma tela. E a gente deixa tudo configurado para você.",
+                )}
               </p>
               <div className="vc-ctas">
-                {botaoDemo("Agendar demonstração")}
+                {botaoDemo(t("Agendar demonstração"))}
                 <a className="vc-btn vc-btnFantasma" href="#planos">
-                  Ver planos
+                  {t("Ver planos")}
                 </a>
               </div>
               <ul className="vc-checks">
-                <li>Atendentes ilimitados</li>
-                <li>Implantação feita por nós</li>
-                <li>Sem fidelidade</li>
+                <li>{t("Atendentes ilimitados")}</li>
+                <li>{t("Implantação feita por nós")}</li>
+                <li>{t("Sem fidelidade")}</li>
               </ul>
             </div>
 
@@ -180,25 +195,28 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
                 <span className="vc-avatar">S</span>
                 <span>
                   <b>Studio Bem Estar</b>
-                  <small>● IA online</small>
+                  <small>● {t("IA online")}</small>
                 </span>
               </div>
               <div className="vc-msg vc-msgEntra">
-                Oi! Vocês têm horário pra limpeza de pele amanhã?
+                {t("Oi! Vocês têm horário pra limpeza de pele amanhã?")}
               </div>
               <div className="vc-msg vc-msgIa">
-                <span className="vc-etiqueta">Agente de IA</span>
-                Oi! Temos sim 😊 Amanhã há horários às 10h e às 15h30. A limpeza de pele custa R$
-                120 e dura 1h. Qual prefere?
+                <span className="vc-etiqueta">{t("Agente de IA")}</span>
+                {t(
+                  "Oi! Temos sim 😊 Amanhã há horários às 10h e às 15h30. A limpeza de pele custa R$ 120 e dura 1h. Qual prefere?",
+                )}
               </div>
-              <div className="vc-msg vc-msgEntra">15h30! Aceita cartão?</div>
+              <div className="vc-msg vc-msgEntra">{t("15h30! Aceita cartão?")}</div>
               <div className="vc-msg vc-msgIa">
-                <span className="vc-etiqueta">Agente de IA</span>
-                Aceitamos cartão e PIX. Vou passar para a nossa equipe confirmar seu horário, só um
-                instante.
+                <span className="vc-etiqueta">{t("Agente de IA")}</span>
+                {t(
+                  "Aceitamos cartão e PIX. Vou passar para a nossa equipe confirmar seu horário, só um instante.",
+                )}
               </div>
               <div className="vc-passagem">
-                👤 Conversa transferida para <b>Ana (recepção)</b> com o resumo do atendimento
+                👤 {t("Conversa transferida para")} <b>{t("Ana (recepção)")}</b>{" "}
+                {t("com o resumo do atendimento")}
               </div>
             </div>
           </div>
@@ -208,8 +226,8 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
           <ul className="vc-wrap">
             {garantias.map((g) => (
               <li key={g.titulo}>
-                <b>{g.titulo}</b>
-                {g.texto}
+                <b>{t(g.titulo)}</b>
+                {t(g.texto)}
               </li>
             ))}
           </ul>
@@ -218,27 +236,39 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
         <section id="produto" className="vc-secao">
           <div className="vc-wrap">
             <Cabeca
-              sobre="O produto"
-              titulo="Atendimento e vendas, na mesma tela"
-              apoio="Tudo o que chega no seu WhatsApp vira conversa organizada, com dono, histórico e próximo passo."
+              sobre={t("O produto")}
+              titulo={t("Atendimento e vendas, na mesma tela")}
+              apoio={t(
+                "Tudo o que chega no seu WhatsApp vira conversa organizada, com dono, histórico e próximo passo.",
+              )}
             />
-            <AbasDoProduto recursos={recursos} />
+            <AbasDoProduto
+              rotuloDaLista={t("Recursos")}
+              rotuloEmBreve={t("Em breve")}
+              recursos={recursos.map((r) => ({
+                ...r,
+                aba: t(r.aba),
+                titulo: t(r.titulo),
+                texto: t(r.texto),
+                itens: r.itens.map(t),
+              }))}
+            />
           </div>
         </section>
 
         <section id="como-funciona" className="vc-secao vc-secaoAlt">
           <div className="vc-wrap">
             <Cabeca
-              sobre="Na prática"
-              titulo="Uma mensagem às 21h, sem ninguém na loja"
-              apoio="Veja o que acontece com um cliente que chama fora do horário."
+              sobre={t("Na prática")}
+              titulo={t("Uma mensagem às 21h, sem ninguém na loja")}
+              apoio={t("Veja o que acontece com um cliente que chama fora do horário.")}
             />
             <ol className="vc-cenario">
               {cenario.map((passo) => (
                 <li key={passo.titulo}>
                   <span className="vc-hora">{passo.hora}</span>
-                  <h3>{passo.titulo}</h3>
-                  <p>{passo.texto}</p>
+                  <h3>{t(passo.titulo)}</h3>
+                  <p>{t(passo.texto)}</p>
                 </li>
               ))}
             </ol>
@@ -248,11 +278,14 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
         <section className="vc-secao">
           <div className="vc-wrap vc-implantacao">
             <div>
-              <span className="vc-sobre">Implantação {operadorComercial.nome}</span>
-              <h2 className="vc-h2">Não é só um sistema. A gente coloca para funcionar.</h2>
+              <span className="vc-sobre">
+                {t("Implantação")} {operadorComercial.nome}
+              </span>
+              <h2 className="vc-h2">{t("Não é só um sistema. A gente coloca para funcionar.")}</h2>
               <p className="vc-apoio">
-                A maioria das ferramentas entrega um login e deixa você se virar. Aqui, nossa equipe
-                configura tudo com você e só entrega quando o atendimento está rodando.
+                {t(
+                  "A maioria das ferramentas entrega um login e deixa você se virar. Aqui, nossa equipe configura tudo com você e só entrega quando o atendimento está rodando.",
+                )}
               </p>
               {implantacao ? (
                 <div className="vc-ctas">
@@ -263,7 +296,7 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
                     rel="noopener noreferrer"
                   >
                     <IconeWhatsapp />
-                    Falar com a equipe
+                    {t("Falar com a equipe")}
                   </a>
                 </div>
               ) : null}
@@ -271,8 +304,8 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
             <ol className="vc-passosImplantacao">
               {passosDaImplantacao.map((passo) => (
                 <li key={passo.titulo}>
-                  <b>{passo.titulo}</b>
-                  <span>{passo.texto}</span>
+                  <b>{t(passo.titulo)}</b>
+                  <span>{t(passo.texto)}</span>
                 </li>
               ))}
             </ol>
@@ -281,15 +314,18 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
 
         <section id="segmentos" className="vc-secao vc-secaoAlt">
           <div className="vc-wrap">
-            <Cabeca sobre="Para quem é" titulo="Feito para quem vende e atende pelo WhatsApp" />
+            <Cabeca
+              sobre={t("Para quem é")}
+              titulo={t("Feito para quem vende e atende pelo WhatsApp")}
+            />
             <div className="vc-grade4">
               {segmentos.map((s) => (
                 <article key={s.titulo} className="vc-cartao">
                   <span className="vc-emoji" aria-hidden="true">
                     {s.icone}
                   </span>
-                  <h3>{s.titulo}</h3>
-                  <p>{s.texto}</p>
+                  <h3>{t(s.titulo)}</h3>
+                  <p>{t(s.texto)}</p>
                 </article>
               ))}
             </div>
@@ -299,18 +335,20 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
         <section className="vc-secao">
           <div className="vc-wrap">
             <Cabeca
-              sobre="Comparativo"
-              titulo="Sem cobrança por atendente"
-              apoio="Muitas ferramentas cobram por pessoa e por número. Conforme a equipe cresce, a conta cresce junto."
+              sobre={t("Comparativo")}
+              titulo={t("Sem cobrança por atendente")}
+              apoio={t(
+                "Muitas ferramentas cobram por pessoa e por número. Conforme a equipe cresce, a conta cresce junto.",
+              )}
             />
             <div className="vc-tabela">
               <table>
                 <thead>
                   <tr>
                     <th scope="col">
-                      <span className="sr-only">Critério</span>
+                      <span className="sr-only">{t("Critério")}</span>
                     </th>
-                    <th scope="col">Ferramentas comuns</th>
+                    <th scope="col">{t("Ferramentas comuns")}</th>
                     <th scope="col" className="vc-nosso">
                       {marca.nome}
                     </th>
@@ -319,17 +357,18 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
                 <tbody>
                   {comparativo.map((linha) => (
                     <tr key={linha.criterio}>
-                      <th scope="row">{linha.criterio}</th>
-                      <td>{linha.comum}</td>
-                      <td className="vc-nosso">{linha.nosso}</td>
+                      <th scope="row">{t(linha.criterio)}</th>
+                      <td>{t(linha.comum)}</td>
+                      <td className="vc-nosso">{t(linha.nosso)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <p className="vc-nota">
-              Comparação geral com modelos de cobrança comuns no mercado. Condições variam entre
-              fornecedores.
+              {t(
+                "Comparação geral com modelos de cobrança comuns no mercado. Condições variam entre fornecedores.",
+              )}
             </p>
           </div>
         </section>
@@ -337,35 +376,44 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
         <section id="planos" className="vc-secao vc-secaoAlt">
           <div className="vc-wrap">
             <Cabeca
-              sobre="Planos"
-              titulo="Escolha o nível de acompanhamento"
-              apoio="Todos os planos têm atendentes ilimitados e agente de IA. A diferença é o quanto a nossa equipe faz por você."
+              sobre={t("Planos")}
+              titulo={t("Escolha o nível de acompanhamento")}
+              apoio={t(
+                "Todos os planos têm atendentes ilimitados e agente de IA. A diferença é o quanto a nossa equipe faz por você.",
+              )}
             />
             <div className="vc-planos">
               {planos.map((plano) => {
+                const nomeDoPlano = t(plano.nome);
                 const contratar =
-                  zap(`Olá! Tenho interesse no plano ${plano.nome} do ${marca.nome}.`) ??
+                  zap(
+                    t("Olá! Tenho interesse no plano {plano} do {marca}.")
+                      .replaceAll("{marca}", marca.nome)
+                      .replaceAll("{plano}", nomeDoPlano),
+                  ) ??
                   (email
-                    ? `mailto:${email}?subject=${encodeURIComponent(`Plano ${plano.nome}`)}`
+                    ? `mailto:${email}?subject=${encodeURIComponent(`${t("Plano")} ${nomeDoPlano}`)}`
                     : null);
                 return (
                   <article
                     key={plano.id}
                     className={`vc-plano ${plano.destaque ? "vc-planoDestaque" : ""}`}
-                    aria-label={`Plano ${plano.nome}`}
+                    aria-label={`${t("Plano")} ${nomeDoPlano}`}
                   >
-                    {plano.destaque ? <span className="vc-planoSelo">Mais escolhido</span> : null}
-                    <h3>{plano.nome}</h3>
-                    <p className="vc-paraQuem">{plano.paraQuem}</p>
+                    {plano.destaque ? (
+                      <span className="vc-planoSelo">{t("Mais escolhido")}</span>
+                    ) : null}
+                    <h3>{nomeDoPlano}</h3>
+                    <p className="vc-paraQuem">{t(plano.paraQuem)}</p>
                     <p className="vc-preco">
                       {reais(plano.mensalidade)}
-                      <small>/mês</small>
+                      <small>{t("/mês")}</small>
                     </p>
                     <p className="vc-implantacaoValor">
-                      Implantação única: {reais(plano.implantacao)}
+                      {t("Implantação única:")} {reais(plano.implantacao)}
                     </p>
                     <ul>
-                      {plano.itens.map((item) => (
+                      {plano.itens.map(t).map((item) => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
@@ -376,7 +424,7 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
                         target={contratar.startsWith("http") ? "_blank" : undefined}
                         rel={contratar.startsWith("http") ? "noopener noreferrer" : undefined}
                       >
-                        Quero o {plano.nome}
+                        {t("Quero o")} {nomeDoPlano}
                       </a>
                     ) : null}
                   </article>
@@ -386,10 +434,10 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
             <div className="vc-caixaIa">
               <span aria-hidden="true">💡</span>
               <p>
-                <b>Sobre o custo da IA:</b> o agente usa uma chave de IA no nome da sua empresa
-                (como OpenAI ou Anthropic), e o consumo é pago direto ao provedor, em geral centavos
-                por resposta. Na implantação, a gente cria e configura essa chave com você. Assim
-                você tem controle total do gasto e não paga margem em cima.
+                <b>{t("Sobre o custo da IA:")}</b>{" "}
+                {t(
+                  "o agente usa uma chave de IA no nome da sua empresa (como OpenAI ou Anthropic), e o consumo é pago direto ao provedor, em geral centavos por resposta. Na implantação, a gente cria e configura essa chave com você. Assim você tem controle total do gasto e não paga margem em cima.",
+                )}
               </p>
             </div>
           </div>
@@ -397,12 +445,12 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
 
         <section className="vc-secao">
           <div className="vc-wrap">
-            <Cabeca sobre="Segurança" titulo="Seus dados e seus clientes protegidos" />
+            <Cabeca sobre={t("Segurança")} titulo={t("Seus dados e seus clientes protegidos")} />
             <div className="vc-grade4">
               {seguranca.map((s) => (
                 <article key={s.titulo} className="vc-cartao">
-                  <h3>{s.titulo}</h3>
-                  <p>{s.texto}</p>
+                  <h3>{t(s.titulo)}</h3>
+                  <p>{t(s.texto)}</p>
                 </article>
               ))}
             </div>
@@ -412,38 +460,46 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
         <section id="dados-do-google" className="vc-secao vc-secaoAlt">
           <div className="vc-wrap">
             <Cabeca
-              sobre="Transparência"
-              titulo={<>Como o {marca.nome} usa os dados do Google</>}
-              apoio="As integrações com o Google são opcionais e só funcionam depois que a própria empresa autoriza a conexão. O acesso pode ser revogado a qualquer momento."
+              sobre={t("Transparência")}
+              titulo={
+                <>
+                  {t("Como o")} {marca.nome} {t("usa os dados do Google")}
+                </>
+              }
+              apoio={t(
+                "As integrações com o Google são opcionais e só funcionam depois que a própria empresa autoriza a conexão. O acesso pode ser revogado a qualquer momento.",
+              )}
             />
             <div className="vc-grade2">
               <article className="vc-cartao">
-                <h3>Google Agenda</h3>
+                <h3>{t("Google Agenda")}</h3>
                 <p>
-                  Quando a empresa conecta o Google Agenda, o sistema mostra a ocupação da agenda e
-                  cria, altera e cancela os agendamentos pedidos pela própria pessoa.
+                  {t(
+                    "Quando a empresa conecta o Google Agenda, o sistema mostra a ocupação da agenda e cria, altera e cancela os agendamentos pedidos pela própria pessoa.",
+                  )}
                 </p>
               </article>
               <article className="vc-cartao">
-                <h3>Google Ads</h3>
+                <h3>{t("Google Ads")}</h3>
                 <p>
-                  Quando a empresa conecta o Google Ads, o sistema devolve ao anúncio as vendas que
-                  ele trouxe, para mostrar quais campanhas dão resultado.
+                  {t(
+                    "Quando a empresa conecta o Google Ads, o sistema devolve ao anúncio as vendas que ele trouxe, para mostrar quais campanhas dão resultado.",
+                  )}
                 </p>
               </article>
             </div>
             <p className="vc-nota">
-              O uso e a transferência de informações recebidas das APIs do Google seguem a Política
-              de Dados do Usuário dos Serviços de API do Google, incluindo os requisitos de Uso
-              Limitado. Os detalhes estão na{" "}
-              <Link href="/legal/privacy#dados-do-google">Política de Privacidade</Link>.
+              {t(
+                "O uso e a transferência de informações recebidas das APIs do Google seguem a Política de Dados do Usuário dos Serviços de API do Google, incluindo os requisitos de Uso Limitado. Os detalhes estão na",
+              )}{" "}
+              <Link href="/legal/privacy#dados-do-google">{t("Política de Privacidade")}</Link>.
             </p>
           </div>
         </section>
 
         <section id="duvidas" className="vc-secao">
           <div className="vc-wrap">
-            <Cabeca sobre="Dúvidas" titulo="Perguntas frequentes" />
+            <Cabeca sobre={t("Dúvidas")} titulo={t("Perguntas frequentes")} />
             <div className="vc-faq">
               {perguntas.map((p) => (
                 <details key={p.pergunta}>
@@ -454,9 +510,9 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
             </div>
             {duvida ? (
               <p className="vc-nota vc-centro">
-                Não achou sua dúvida?{" "}
+                {t("Não achou sua dúvida?")}{" "}
                 <a href={duvida} target="_blank" rel="noopener noreferrer">
-                  Fale com a gente no WhatsApp
+                  {t("Fale com a gente no WhatsApp")}
                 </a>
               </p>
             ) : null}
@@ -466,13 +522,14 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
         {demonstracao || email ? (
           <section className="vc-secao vc-final">
             <div className="vc-wrap vc-centro">
-              <h2 className="vc-h2">Pare de perder cliente por demora no WhatsApp</h2>
+              <h2 className="vc-h2">{t("Pare de perder cliente por demora no WhatsApp")}</h2>
               <p className="vc-apoio">
-                Agende uma demonstração de 30 minutos e veja o {marca.nome} atendendo com as
-                informações do seu negócio.
+                {t(
+                  "Agende uma demonstração de 30 minutos e veja o {marca} atendendo com as informações do seu negócio.",
+                ).replaceAll("{marca}", marca.nome)}
               </p>
               <div className="vc-ctas vc-ctasCentro">
-                {botaoDemo("Agendar demonstração")}
+                {botaoDemo(t("Agendar demonstração"))}
                 {email ? (
                   <a className="vc-btn vc-btnFantasma" href={`mailto:${email}`}>
                     {email}
@@ -492,29 +549,29 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
                 {logoDaMarca}
               </Link>
               <p className="vc-rodapeTexto">
-                Atendimento e vendas pelo WhatsApp, com agentes de inteligência artificial.
-                Implantado pela <b>{operadorComercial.nome}</b>.
+                {t("Atendimento e vendas pelo WhatsApp, com agentes de inteligência artificial.")}{" "}
+                {t("Implantado pela")} <b>{operadorComercial.nome}</b>.
               </p>
             </div>
-            <nav aria-label="Produto">
-              <h2>Produto</h2>
+            <nav aria-label={t("Produto")}>
+              <h2>{t("Produto")}</h2>
               <ul>
                 <li>
-                  <a href="#produto">Recursos</a>
+                  <a href="#produto">{t("Recursos")}</a>
                 </li>
                 <li>
-                  <a href="#planos">Planos</a>
+                  <a href="#planos">{t("Planos")}</a>
                 </li>
                 <li>
-                  <a href="#dados-do-google">Dados do Google</a>
+                  <a href="#dados-do-google">{t("Dados do Google")}</a>
                 </li>
                 <li>
-                  <Link href="/login">Entrar</Link>
+                  <Link href="/login">{t("Entrar")}</Link>
                 </li>
               </ul>
             </nav>
-            <nav aria-label="Contato">
-              <h2>Contato</h2>
+            <nav aria-label={t("Contato")}>
+              <h2>{t("Contato")}</h2>
               <ul>
                 {whatsapp ? (
                   <li>
@@ -539,23 +596,23 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
                 </li>
               </ul>
             </nav>
-            <nav aria-label="Documentos">
-              <h2>Documentos</h2>
+            <nav aria-label={t("Documentos")}>
+              <h2>{t("Documentos")}</h2>
               <ul>
                 <li>
-                  <Link href="/legal/terms">Termos de Uso</Link>
+                  <Link href="/legal/terms">{t("Termos de Uso")}</Link>
                 </li>
                 <li>
-                  <Link href="/legal/privacy">Política de Privacidade</Link>
+                  <Link href="/legal/privacy">{t("Política de Privacidade")}</Link>
                 </li>
                 <li>
-                  <Link href="/legal/exclusao-de-dados">Exclusão de Dados</Link>
+                  <Link href="/legal/exclusao-de-dados">{t("Exclusão de Dados")}</Link>
                 </li>
               </ul>
             </nav>
           </div>
           <p className="vc-copyright">
-            © {ano} {operadorComercial.nome}. Todos os direitos reservados.
+            © {ano} {operadorComercial.nome}. {t("Todos os direitos reservados.")}
           </p>
         </div>
       </footer>
@@ -566,7 +623,7 @@ export function VitrineComercial({ marca, whatsapp, email, ano }: Props) {
           href={flutuante}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Falar no WhatsApp"
+          aria-label={t("Falar no WhatsApp")}
         >
           <IconeWhatsapp />
         </a>
