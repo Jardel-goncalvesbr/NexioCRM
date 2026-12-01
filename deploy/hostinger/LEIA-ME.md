@@ -3,7 +3,7 @@
 Sobe o Nexio CRM em `https://crm.nexiodigital.com.br` sem terminal, pelo Gerenciador Docker do hPanel.
 
 ## Pré-requisitos
-- Projeto Docker `nexio` (Traefik + n8n + WAHA) rodando na mesma VPS. O CRM usa o Traefik dele (rede `nexio_default`, certresolver `le`).
+- Projeto Docker `nexio` (Traefik + n8n + WAHA) rodando na mesma VPS. O CRM usa o Traefik dele (rede externa `proxy` do projeto `traefik`, certresolver `le`).
 - Registro DNS `A crm` apontando para o IP da VPS.
 - Projeto no Supabase Cloud (região São Paulo).
 
