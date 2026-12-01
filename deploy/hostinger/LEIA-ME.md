@@ -11,7 +11,7 @@ Sobe o Nexio CRM em `https://crm.nexiodigital.com.br` sem terminal, pelo Gerenci
 | Serviço | Função |
 | --- | --- |
 | `segredos` | Gera os segredos internos (uma vez) no volume `crm_segredos`. Nada vai para o Git. |
-| `banco` | Habilita as extensões, aplica `baseline.sql` do DeskcommCRM v1.124.0 (idempotente) e cria/promove o primeiro admin. |
+| `banco` | Habilita as extensões, aplica `baseline.sql` do DeskcommCRM v1.129.0 (idempotente) e cria/promove o primeiro admin. |
 | `app` | Nexio CRM (Next.js), publicado pelo Traefik. |
 | `worker` | Agente de IA. |
 | `scheduler` | Rotinas agendadas. |

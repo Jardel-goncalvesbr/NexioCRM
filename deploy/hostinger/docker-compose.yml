@@ -10,7 +10,7 @@
 #      SUPABASE_DB_URL (Session pooler, porta 5432), OWNER_EMAIL, OWNER_PASSWORD
 #    Opcionais: ANTHROPIC_API_KEY, OPENAI_API_KEY, OPENROUTER_API_KEY
 #
-# Versão do CRM: imagens e schema do DeskcommCRM v1.124.0 (mesmo número nos dois).
+# Versão do CRM: imagens e schema do DeskcommCRM v1.129.0 (mesmo número nos dois).
 
 x-logging: &logs
   driver: json-file
