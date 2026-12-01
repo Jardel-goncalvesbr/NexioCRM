@@ -53,8 +53,6 @@ describe("alvos em espanhol das fotografias do curso", () => {
     expect(consulta).toBe("Consulta programada");
     expect(catalogo["Nome da etapa «Primeiro contato»"]).toBe(`${t("Nome da etapa")} «${primeiro}»`);
     expect(catalogo["Nome da etapa «Consulta agendada»"]).toBe(`${t("Nome da etapa")} «${consulta}»`);
-    expect(catalogo["3h em Primeiro contato"]).toBe(`3h ${t("em")} ${primeiro}`);
-    expect(catalogo["em Consulta agendada"]).toBe(`${t("em")} ${consulta}`);
     expect(catalogo["Selecionar todos em Primeiro contato"]).toBe(`${t("Selecionar todos em")} ${primeiro}`);
   });
   it("mantém um JSON sem duplicatas e somente exceções usadas nas lições", () => {
@@ -133,8 +131,8 @@ describe("alvos em espanhol das fotografias do curso", () => {
 
   it("preserva as partes variáveis de horário, funil e gravidade", () => {
     expect(padrao("^Recebido em .* · Vence em").test(`${t("Recebido em")} 27/10/2026 · ${t("Vence em")} 03/11/2026`)).toBe(true);
-    expect(padrao("^Funil\\s+·").test(`${t("Funil")} \t · 9`)).toBe(true);
-    expect(padrao("^Funil do atendente").test(`${t("Funil")} ${t("do atendente")} · 9`)).toBe(true);
+    expect(padrao("^Funil atual\\s+·").test(`${t("Funil atual")} \t · 9`)).toBe(true);
+    expect(padrao("^Funil atual do atendente").test(`${t("Funil atual")} ${t("do atendente")} · 9`)).toBe(true);
     expect(padrao("^há ").test(t("há {tempo}").replace("{tempo}", "3 horas"))).toBe(true);
     expect(padrao("^FisioMove Reabilitação.*Atenção.*LGPD").test(`FisioMove Reabilitação ${t("Atenção")} LGPD`)).toBe(true);
     expect(padrao("^NutriVida Consultório.*IA Budget").test(`NutriVida Consultório ${t("IA Budget")}`)).toBe(true);

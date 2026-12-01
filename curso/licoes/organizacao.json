@@ -78,12 +78,12 @@
         {
           "id": "p3",
           "titulo": "Os outros quadros",
-          "texto": "Rolando a tela aparecem mais três quadros. \"Menu lateral\" escolhe quais áreas a empresa mostra no menu. \"Inbox\" guarda uma regra de atendimento que vale para todos. \"Zona de perigo\" apaga os dados de teste. O cadastro, o menu e a regra da Inbox têm cada um o seu botão de gravar: salvar um não salva os outros.",
+          "texto": "Rolando a tela aparecem mais quadros. \"Menu lateral\" escolhe quais áreas a empresa mostra no menu. O cadastro, o menu e a regra da Inbox têm cada um o seu botão de gravar: salvar um não salva os outros.",
           "antes": [
             {
               "acao": "rolar",
               "alvo": {
-                "testid": "zona-de-perigo"
+                "css": "fieldset:has(> legend:text-is('Interface'))"
               }
             }
           ],
@@ -94,14 +94,44 @@
               },
               "rotulo": "Menu lateral",
               "tipo": "caixa"
-            },
+            }
+          ]
+        },
+        {
+          "id": "p3b",
+          "titulo": "A Inbox",
+          "texto": "\"Inbox\" guarda uma regra de atendimento que vale para todos.",
+          "antes": [
+            {
+              "acao": "rolar",
+              "alvo": {
+                "css": "div.shadow-xs:has(> h2:text-is('Inbox'))"
+              }
+            }
+          ],
+          "destaques": [
             {
               "alvo": {
                 "css": "div.shadow-xs:has(> h2:text-is('Inbox'))"
               },
               "rotulo": "Regra de atendimento",
               "tipo": "caixa"
-            },
+            }
+          ]
+        },
+        {
+          "id": "p3bb",
+          "titulo": "Limpar dados de teste",
+          "texto": "No fim da tela, o quadro \"Limpar dados de teste\" apaga os dados de teste.",
+          "antes": [
+            {
+              "acao": "rolar",
+              "alvo": {
+                "testid": "zona-de-perigo"
+              }
+            }
+          ],
+          "destaques": [
             {
               "alvo": {
                 "testid": "zona-de-perigo"

@@ -155,7 +155,7 @@
         {
           "id": "p1",
           "titulo": "Venda pelo canal da conversa",
-          "texto": "Esta chave só vale para quem NÃO preencheu a conexão direta do cartão de cima. Como esta clínica já tem a conexão, aqui ela não muda nada. Sem a conexão direta, a venda de quem veio de anúncio pode sair pelo provedor do número de WhatsApp. Isso só funciona quando o número foi conectado por um provedor parceiro que faz esse repasse e que já está ligado à sua fonte de dados da Meta. Um número conectado pelo QR Code não envia nada por aqui. Saem para o provedor o valor, a moeda, o telefone do cliente e a conversa. A chave vem desligada e salva assim que você clica: ligue só se a sua política de privacidade cobre esse uso.",
+          "texto": "\"Enviar vendas pelo canal da conversa\" é para quem NÃO preencheu a conexão direta do cartão de cima. Sem a conexão direta, a venda de quem veio de anúncio pode sair pelo provedor do número de WhatsApp. Isso só existe quando o número foi conectado por um provedor intermediado que já está ligado à sua fonte de dados da Meta. Com QR Code ou API oficial direta, a venda sai pela conexão direta. Nesta clínica nenhum canal consegue enviar por aqui, por isso o cartão diz \"Indisponível\" e não mostra a chave. Quando a chave aparece, saem para o provedor o valor, a moeda, o telefone do cliente e a conversa. Ela vem desligada: ligue só se a sua política de privacidade cobre esse uso.",
           "rota": "/app/settings/conversoes",
           "antes": [
             {
@@ -169,17 +169,17 @@
           "destaques": [
             {
               "alvo": {
-                "texto": "Sem conexão direta com a Meta"
+                "texto": "Enviar vendas pelo canal da conversa",
+                "exato": true
               },
               "rotulo": "Quando usar",
               "tipo": "caixa"
             },
             {
               "alvo": {
-                "role": "switch",
-                "nome": "Enviar vendas pelo canal da conversa"
+                "texto": "Indisponível: nenhum canal desta organização consegue enviar a venda. Esse envio só existe para o WhatsApp conectado por um provedor intermediado. Com o número por QR Code ou pela API oficial direta, a venda sai pela conexão direta com a Meta (conjunto de dados e token), logo acima."
               },
-              "rotulo": "Salva no clique",
+              "rotulo": "Indisponível nesta clínica",
               "tipo": "seta"
             }
           ]

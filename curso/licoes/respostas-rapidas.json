@@ -176,7 +176,7 @@
         {
           "id": "p2",
           "titulo": "Nome e mensagem",
-          "texto": "Em \"Título\" vai o nome curto que aparece no botão da Inbox. Em \"Mensagem\" vai o texto que o cliente vai receber. Escreva {{primeiro_nome}} onde quiser o primeiro nome do cliente, ou {{nome}} para o nome completo: na Inbox, ele é trocado sozinho pelo nome de quem está na conversa.",
+          "texto": "Em \"Título\" vai o nome curto que aparece no botão da Inbox. Em \"Mensagem\" vai o texto que o cliente vai receber. Use \"Inserir variável\" ou escreva {{primeiro_nome}} onde quiser o primeiro nome do cliente, ou {{nome}} para o nome completo: na Inbox, ele é trocado sozinho pelo nome de quem está na conversa.",
           "dica": "Se a Inbox não souber o nome do cliente (nem no cadastro, nem no WhatsApp), o {{primeiro_nome}} fica escrito do jeito que está, aparece um aviso amarelo e o envio fica travado até você apagar ou trocar essa parte. Para não depender do nome, escreva um texto de reserva depois de uma barra: com {{primeiro_nome|\"cliente\"}}, a palavra \"cliente\" entra quando o nome falta.",
           "antes": [
             {
@@ -229,8 +229,9 @@
             },
             {
               "alvo": {
-                "texto": "para personalizar",
-                "exato": false
+                "role": "button",
+                "nome": "Inserir variável",
+                "exato": true
               },
               "rotulo": "Nome do cliente trocado sozinho",
               "tipo": "seta"
@@ -376,7 +377,7 @@
         {
           "id": "p1",
           "titulo": "Imagens junto com o texto",
-          "texto": "Na janela \"Nova resposta rápida\", abaixo do atalho, fica a parte \"Imagens (opcional)\". Clique em \"Adicionar imagem\" e escolha uma foto do seu computador: vale JPG ou PNG, até 5 MB cada, no máximo 5 imagens. Na Inbox, a imagem entra junto com o texto, e você vê a prévia antes de enviar.",
+          "texto": "Na janela \"Nova resposta rápida\", abaixo da mensagem, fica a parte \"Imagens (opcional)\". Clique em \"Adicionar imagem\" e escolha uma foto do seu computador: vale JPG ou PNG, até 5 MB cada, no máximo 5 imagens. Na Inbox, a imagem entra junto com o texto, e você vê a prévia antes de enviar.",
           "rota": "/app/templates",
           "antes": [
             {
@@ -411,39 +412,15 @@
               "rotulo": "Escolher foto",
               "tipo": "caixa"
             }
-          ],
-          "clicar": {
-            "role": "button",
-            "nome": "Áudio",
-            "exato": true
-          }
+          ]
         },
         {
           "id": "p2",
           "titulo": "Uma resposta que é um áudio",
-          "texto": "No alto da janela, em \"Tipo de resposta rápida\", clique em \"Áudio\". O campo de mensagem dá lugar a \"Arquivo de áudio\": escolha o arquivo gravado (OGG, MP3, AAC, AMR ou WAV, até 16 MB). A resposta de áudio não tem texto: na Inbox, o clique abre a janela \"Enviar anexo\" com o arquivo pronto, e você confere e clica em \"Enviar\". Para ouvir antes, use o lápis aqui nesta tela.",
+          "texto": "Na mesma janela, em \"Arquivo de áudio\", escolha o arquivo gravado (OGG, MP3, AAC, AMR ou WAV, até 16 MB). Texto, imagem e áudio são opcionais: preencha o que a resposta leva. Na Inbox, o áudio entra na fila de anexos, com prévia, e você revisa antes de enviar.",
           "dica": "O áudio do gravador do iPhone e do Mac (M4A) não é aceito e nem aparece na hora de escolher o arquivo. Converta para MP3 antes.",
-          "antes": [
-            {
-              "acao": "click",
-              "alvo": {
-                "role": "button",
-                "nome": "Áudio",
-                "exato": true
-              }
-            }
-          ],
+          "antes": [],
           "destaques": [
-            {
-              "alvo": {
-                "css": "div.space-y-2:has(> div.flex.gap-1 > button)",
-                "dentro": {
-                  "role": "dialog"
-                }
-              },
-              "rotulo": "Texto ou Áudio",
-              "tipo": "caixa"
-            },
             {
               "alvo": {
                 "rotulo": "Arquivo de áudio",

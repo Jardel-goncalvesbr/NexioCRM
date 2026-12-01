@@ -84,8 +84,14 @@
         {
           "id": "p3",
           "titulo": "Cada linha é uma coluna do quadro",
-          "texto": "Em \"Etapas deste funil\", cada linha é uma coluna do quadro, na ordem em que o cliente avança: a linha 1 é a primeira coluna, à esquerda. Em cada linha você vê o nome da coluna, a chance de fechamento, as setas de ordem, o papel da coluna e o botão \"Arquivar\".",
+          "texto": "Cada funil começa recolhido: clique no nome, aqui \"Pilates\", para abrir. Em \"Etapas deste funil\", cada linha é uma coluna do quadro, na ordem em que o cliente avança: a linha 1 é a primeira coluna, à esquerda. Em cada linha você vê o nome da coluna, a chance de fechamento, as setas de ordem, o papel da coluna e o botão \"Arquivar\".",
           "antes": [
+            {
+              "acao": "click",
+              "alvo": {
+                "testid": "abrir-funil-d1110000-0000-4000-8000-000000000001"
+              }
+            },
             {
               "acao": "rolar",
               "alvo": {
@@ -267,8 +273,14 @@
           "id": "p1",
           "titulo": "Trocar o nome de uma coluna",
           "rota": "/app/settings/tenant/pipelines",
-          "texto": "O funil Pilates começa com uma coluna chamada \"Novo\". Para trocar o nome, clique no nome, apague e escreva o novo. Aqui escrevemos \"Pediu informação\".",
+          "texto": "Clique no nome do funil Pilates para abrir. O funil Pilates começa com uma coluna chamada \"Novo\". Para trocar o nome, clique no nome, apague e escreva o novo. Aqui escrevemos \"Pediu informação\".",
           "antes": [
+            {
+              "acao": "click",
+              "alvo": {
+                "testid": "abrir-funil-d1110000-0000-4000-8000-000000000001"
+              }
+            },
             {
               "acao": "rolar",
               "alvo": {
@@ -471,13 +483,6 @@
           "destaques": [
             {
               "alvo": {
-                "testid": "nome-d1110100-0000-4000-8000-000000000004"
-              },
-              "rotulo": "Antes",
-              "tipo": "numero"
-            },
-            {
-              "alvo": {
                 "role": "textbox",
                 "nome": "Aguardando pagamento",
                 "regex": true,
@@ -517,8 +522,14 @@
           "id": "p1",
           "titulo": "Escolher o papel da coluna",
           "rota": "/app/settings/tenant/pipelines",
-          "texto": "O seletor \"O que acontece nesta coluna\" tem três escolhas: \"Nada especial\", \"Aqui o cliente fecha\" (a coluna de fechamento) e \"Aqui o cliente desiste\" (a coluna de perda). Veja o que acontece quando você abre o seletor de \"Aula experimental feita\" e escolhe \"Aqui o cliente fecha\".",
+          "texto": "Clique no nome do funil Pilates para abrir. O seletor \"O que acontece nesta coluna\" tem três escolhas: \"Nada especial\", \"Aqui o cliente fecha\" (a coluna de fechamento) e \"Aqui o cliente desiste\" (a coluna de perda). Veja o que acontece quando você abre o seletor de \"Aula experimental feita\" e escolhe \"Aqui o cliente fecha\".",
           "antes": [
+            {
+              "acao": "click",
+              "alvo": {
+                "testid": "abrir-funil-d1110000-0000-4000-8000-000000000001"
+              }
+            },
             {
               "acao": "rolar",
               "alvo": {
@@ -981,7 +992,7 @@
               "acao": "click",
               "alvo": {
                 "role": "button",
-                "nome": "Ações do lead",
+                "nome": "Ações do negócio",
                 "dentro": {
                   "role": "group",
                   "nome": "Bruno Lacerda$",

@@ -54,8 +54,7 @@
     {
      "id": "p2",
      "titulo": "O que cada coluna mostra",
-     "texto": "Cada linha mostra o nome, o e-mail, o telefone e as etiquetas do cliente (aqui chamadas de \"Tags\"). \"Última atividade\" diz quando houve o último movimento com ele, como uma mensagem: hoje e ontem aparecem com a hora, os dias mais antigos com a data. A coluna \"Status\" usa selos: \"Ativo\" é o cliente normal e \"Bloqueado\" é quem pediu para não receber mais mensagens.",
-     "dica": "Outros selos que podem aparecer: \"Anonimizado\" (dados apagados a pedido do cliente, pela LGPD), \"Cliente\" (quando a empresa usa a regra de clientes pela agenda) e \"Pessoal\" (contato da vida pessoal, que só aparece com o filtro \"Pessoais\" ligado).",
+     "texto": "Cada linha mostra o nome, o e-mail, o telefone e as etiquetas do cliente (aqui chamadas de \"Tags\"). \"Última atividade\" diz quando houve o último movimento com ele, como uma mensagem: hoje e ontem aparecem com a hora, os dias mais antigos com a data.",
      "destaques": [
       {
        "alvo": {
@@ -70,7 +69,17 @@
        },
        "rotulo": "Etiquetas do cliente",
        "tipo": "caixa"
-      },
+      }
+     ],
+     "antes": []
+    },
+    {
+     "id": "p2b",
+     "titulo": "Os selos da coluna Status",
+     "texto": "A coluna \"Status\" usa selos: \"Ativo\" é o cliente normal e \"Bloqueado\" é quem pediu para não receber mais mensagens.",
+     "dica": "Outros selos que podem aparecer: \"Anonimizado\" (dados apagados a pedido do cliente, pela LGPD), \"Cliente\" (quando a empresa usa a regra de clientes pela agenda) e \"Pessoal\" (contato da vida pessoal, que só aparece com o filtro \"Pessoais\" ligado).",
+     "antes": [],
+     "destaques": [
       {
        "alvo": {
         "texto": "Ativo",
@@ -90,8 +99,7 @@
        "rotulo": "Pediu para não receber mensagens",
        "tipo": "caixa"
       }
-     ],
-     "antes": []
+     ]
     },
     {
      "id": "p3",
@@ -534,8 +542,7 @@
     {
      "id": "p2",
      "titulo": "Preencher o cadastro",
-     "texto": "Preencha o nome e pelo menos o e-mail ou o telefone. O telefone vai com DDD; não precisa digitar o +55. Em \"Tags\", escolha as etiquetas sugeridas ou digite uma por vez e aperte Enter. Se abrir a escolha de cor, confira e clique em \"Adicionar tag\" para confirmar. O CPF é opcional. Para cadastrar e já falar com a pessoa, use \"Salvar e iniciar conversa\": o contato é salvo e a conversa com ele abre em seguida.",
-     "dica": "Se o telefone, o e-mail ou o CPF já pertencer a outro contato, o cadastro é recusado com um aviso.",
+     "texto": "Preencha o nome e pelo menos o e-mail ou o telefone. O telefone vai com DDD; não precisa digitar o +55.",
      "antes": [
       {
        "acao": "click",
@@ -661,7 +668,16 @@
        },
        "rotulo": "E-mail ou telefone é obrigatório",
        "tipo": "seta"
-      },
+      }
+     ]
+    },
+    {
+     "id": "p2b",
+     "titulo": "Etiquetas e salvar",
+     "texto": "Em \"Tags\", escolha as etiquetas sugeridas ou digite uma por vez e aperte Enter. Se abrir a escolha de cor, confira e clique em \"Adicionar tag\" para confirmar. O CPF é opcional. Para cadastrar e já falar com a pessoa, use \"Salvar e iniciar conversa\": o contato é salvo e a conversa com ele abre em seguida.",
+     "dica": "Se o telefone, o e-mail ou o CPF já pertencer a outro contato, o cadastro é recusado com um aviso.",
+     "antes": [],
+     "destaques": [
       {
        "alvo": {
         "role": "button",
@@ -984,7 +1000,7 @@
      "id": "p2",
      "titulo": "O topo da ficha",
      "texto": "No topo ficam o nome, o e-mail, o telefone e as etiquetas. \"Marcar como pessoal\" tira o contato do atendimento: as conversas fecham e param a IA, as mensagens automáticas de retomada, as campanhas e os envios. \"Marcar como sempre humano\" faz a IA parar de responder este cliente até alguém clicar em \"Remover marca de humano\". Os dois pedem confirmação antes. \"Editar\" abre a janela de edição, com os campos personalizados a mais.",
-     "dica": "Só gerentes e administradores veem os dois botões de marcar.",
+     "dica": "Só gerentes e administradores veem \"Marcar como pessoal\" e \"Marcar como sempre humano\".",
      "antes": [
       {
        "acao": "click",
@@ -1031,7 +1047,8 @@
        "alvo": {
         "role": "button",
         "nome": "Editar",
-        "exato": true
+        "exato": true,
+        "n": 0
        },
        "rotulo": "Editar o cadastro",
        "tipo": "seta"
@@ -1102,13 +1119,13 @@
     {
      "id": "p5",
      "titulo": "O histórico do cliente",
-     "texto": "A aba \"Timeline\" conta o que aconteceu com este cliente, do mais novo para o mais antigo, separado por dia. Entram aqui os movimentos dos negócios dele, como a entrada no funil (\"Entrou no funil\") e a troca de etapa (\"Mudou de estágio\"), e as anotações da equipe. Ao lado de cada linha aparece quem fez.",
+     "texto": "A aba \"Linha do tempo\" conta o que aconteceu com este cliente, do mais novo para o mais antigo, separado por dia. Entram aqui os movimentos dos negócios dele, como a entrada no funil (\"Entrou no funil\") e a troca de etapa (\"Mudou de estágio\"), e as anotações da equipe. Ao lado de cada linha aparece quem fez.",
      "antes": [
       {
        "acao": "click",
        "alvo": {
         "role": "tab",
-        "nome": "Timeline",
+        "nome": "Linha do tempo",
         "exato": true
        }
       },
@@ -1122,7 +1139,7 @@
        "alvo": {
         "role": "tablist"
        },
-       "rotulo": "Aba \"Timeline\" aberta",
+       "rotulo": "Aba \"Linha do tempo\" aberta",
        "tipo": "caixa"
       },
       {

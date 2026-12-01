@@ -107,7 +107,7 @@
         {
           "id": "p4",
           "titulo": "Enviar o arquivo",
-          "texto": "Clique no campo \"Arquivo\" e escolha a planilha no computador: vale CSV ou Excel (.xlsx), com até 2 MB e 2.000 linhas. Depois clique em \"Importar\". A tela lê tudo na hora, mostra um resumo como \"Lote processado: 5 ok, 1 conflitos, 2 falhas.\" e o lote novo aparece no alto da lista.",
+          "texto": "Clique no campo \"Arquivo\" e escolha a planilha no computador: vale CSV ou Excel (.xlsx), com até 2 MB e 2.000 linhas. Depois clique em \"Conferir arquivo\": a tela mostra quantas linhas são novas, quantas já existem e quais têm conflito ou erro, e nada é gravado ainda. Confira e clique em \"Importar só as novas\" (o botão mostra quantas são). O lote novo aparece no alto da lista.",
           "dica": "Empresa com CNPJ válido é consultada sozinha nos dados públicos da Receita (pela BrasilAPI) logo depois da importação. A importação não cria negócio no funil: ela só cadastra empresas, pessoas e telefones.",
           "destaques": [
             {
@@ -120,10 +120,10 @@
             {
               "alvo": {
                 "role": "button",
-                "nome": "Importar",
+                "nome": "Conferir arquivo",
                 "exato": true
               },
-              "rotulo": "Enviar",
+              "rotulo": "Conferir antes de importar",
               "tipo": "numero"
             }
           ]

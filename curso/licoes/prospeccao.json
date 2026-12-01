@@ -46,8 +46,7 @@
         {
           "id": "p2",
           "titulo": "Para que serve",
-          "texto": "A Prospecção serve para achar empresas e começar uma conversa com elas pelo WhatsApp, com a ajuda de um agente de IA. A tela segue três etapas: \"1. Encontrar empresas\" é a busca; \"2. Preparar a abordagem\" define quem conversa e como; \"3. Acompanhar resultados\", mais abaixo, mostra cada empresa. Ao abrir, a tela mostra a campanha mais recente.",
-          "dica": "Quem responde segue a conversa no Inbox, como qualquer outro contato.",
+          "texto": "A Prospecção serve para achar empresas e começar uma conversa com elas pelo WhatsApp, com a ajuda de um agente de IA.",
           "rota": "/app/prospecting",
           "antes": [],
           "destaques": [
@@ -59,7 +58,15 @@
               },
               "rotulo": "Prospecção",
               "tipo": "caixa"
-            },
+            }
+          ]
+        },
+        {
+          "id": "p2b",
+          "titulo": "As etapas",
+          "texto": "A tela segue três etapas: \"1. Encontrar empresas\" é a busca; \"2. Preparar a abordagem\" define quem conversa e como; \"3. Acompanhar resultados\", mais abaixo, mostra cada empresa. Ao abrir, a tela mostra a campanha mais recente.",
+          "antes": [],
+          "destaques": [
             {
               "alvo": {
                 "role": "heading",
@@ -78,7 +85,8 @@
               "rotulo": "Etapa 2",
               "tipo": "numero"
             }
-          ]
+          ],
+          "dica": "Quem responde segue a conversa no Inbox, como qualquer outro contato."
         },
         {
           "id": "p3",
@@ -554,10 +562,17 @@
         {
           "id": "p1",
           "titulo": "Leia cada empresa",
-          "texto": "Com a busca concluída, a campanha fica em \"Preparar campanha\" e cada empresa aparece como \"Encontrado\". Na coluna \"Auditoria\", o \"Score\" soma três sinais: a nota no Google, o número de avaliações e a situação do site. Embaixo vem o resumo do site, como \"Site com problemas\", \"Sem site próprio\" ou \"Site em ordem\", e, por último, o começo da prévia: o rascunho da primeira mensagem que a IA preparou. No alto da tabela, o seletor \"Ordenar\" com a opção \"Score\" põe primeiro as empresas com mais pontos.",
+          "texto": "Com a busca concluída, a campanha fica em \"Preparar campanha\" e cada empresa aparece como \"Encontrado\". Na coluna \"Auditoria\", o \"Prioridade\" soma três sinais: a nota no Google, o número de avaliações e a situação do site. Embaixo vem o resumo do site, como \"Site com problemas\", \"Sem site próprio\" ou \"Site em ordem\", e, por último, o começo da prévia: o rascunho da primeira mensagem que a IA preparou. No alto da tabela, o seletor \"Ordenar\" com a opção \"Prioridade\" põe primeiro as empresas com mais pontos.",
           "dica": "O Score foi pensado para quem vende site ou automação. Com a oferta \"Site profissional\", empresa sem site ou com site ruim ganha mais pontos do que empresa com o site em ordem. Se a sua oferta é outra, use o Score só como uma pista.",
           "rota": "/app/prospecting",
           "antes": [
+            {
+              "acao": "aguardar",
+              "alvo": {
+                "role": "row",
+                "nome": "Ferraz & Oliveira Advogados"
+              }
+            },
             {
               "acao": "rolar",
               "alvo": {
@@ -569,14 +584,14 @@
           "destaques": [
             {
               "alvo": {
-                "texto": "^Score \\d+$",
+                "texto": "^Prioridade \\d+$",
                 "regex": true,
                 "dentro": {
                   "role": "row",
                   "nome": "Ferraz & Oliveira Advogados"
                 }
               },
-              "rotulo": "Score",
+              "rotulo": "Prioridade",
               "tipo": "seta"
             },
             {
@@ -612,7 +627,7 @@
         {
           "id": "p2",
           "titulo": "A auditoria completa",
-          "texto": "Clique em \"Ver detalhes\" para abrir a \"Auditoria do site\" da empresa: os problemas encontrados, o que o site já tem, o que falta e uma sugestão de estratégia de abordagem, pensada para quem vende site ou automação. \"Reanalisar site\" abre o site de novo na hora. \"Prévia da abordagem\" pede à IA uma prévia nova, que fica guardada no lugar da anterior e consome crédito de IA. Para fechar, aperte Esc ou clique fora da janela.",
+          "texto": "Clique em \"Ver detalhes\" para abrir a \"Auditoria do site\" da empresa: os problemas encontrados, o que o site já tem, o que falta e uma sugestão de estratégia de abordagem, pensada para quem vende site ou automação. \"Prévia da abordagem\" pede à IA uma prévia nova, que fica guardada no lugar da anterior e consome crédito de IA.",
           "antes": [
             {
               "acao": "click",
@@ -644,19 +659,27 @@
             {
               "alvo": {
                 "role": "button",
-                "nome": "Reanalisar site",
-                "exato": true
-              },
-              "rotulo": "Verifica de novo",
-              "tipo": "seta"
-            },
-            {
-              "alvo": {
-                "role": "button",
                 "nome": "Prévia da abordagem",
                 "exato": true
               },
               "rotulo": "Nova prévia pela IA",
+              "tipo": "seta"
+            }
+          ]
+        },
+        {
+          "id": "p2b",
+          "titulo": "Reanalisar o site",
+          "texto": "No fim da janela, \"Reanalisar site\" abre o site de novo na hora. Para fechar, aperte Esc ou clique fora da janela.",
+          "antes": [],
+          "destaques": [
+            {
+              "alvo": {
+                "role": "button",
+                "nome": "Reanalisar site",
+                "exato": true
+              },
+              "rotulo": "Verifica de novo",
               "tipo": "seta"
             }
           ]
@@ -1033,8 +1056,7 @@
         {
           "id": "p5",
           "titulo": "A saída, a base legal e o início",
-          "texto": "Em \"Quando oferecer a opção de parar de receber\", a recomendada já põe na primeira mensagem como parar de receber. A clínica escolhe \"Atrasar para a 2ª mensagem\": a primeira só cumprimenta e confirma se é a empresa certa, sem oferta, e a instrução para parar vai na seguinte. Em \"Referência da avaliação de legítimo interesse\", informe o documento real que justifica abordar essas empresas; ele não é o consentimento delas. Clique em \"Iniciar abordagens com IA\".",
-          "dica": "Antes de começar, o sistema confere o agente (publicado no número escolhido, com a ferramenta de mover negócios e acesso ao funil), a conexão e as etapas; se algo faltar, o aviso diz qual das duas coisas do agente faltou e nada começa. As duas ficam na aba \"Organiza o sistema\" do agente: a ferramenta em \"O que ele pode mexer no sistema\" e o funil em \"Em que negócios ele pode mexer\" — e só valem depois de publicar. Uma campanha por número de WhatsApp fica em andamento: cada conexão pode ter a sua ao mesmo tempo, e a primeira abordagem é preparada depois de um minuto.",
+          "texto": "Em \"Quando oferecer a opção de parar de receber\", a recomendada já põe na primeira mensagem como parar de receber. A clínica escolhe \"Atrasar para a 2ª mensagem\": a primeira só cumprimenta e confirma se é a empresa certa, sem oferta, e a instrução para parar vai na seguinte.",
           "antes": [
             {
               "acao": "click",
@@ -1051,14 +1073,6 @@
                 "nome": "^Atrasar para a 2ª mensagem",
                 "regex": true
               }
-            },
-            {
-              "acao": "fill",
-              "alvo": {
-                "rotulo": "Referência da avaliação de legítimo interesse",
-                "exato": true
-              },
-              "valor": "Avaliação de legítimo interesse nº 03/2026 — prospecção de empresas"
             }
           ],
           "destaques": [
@@ -1070,7 +1084,24 @@
               },
               "rotulo": "Quando oferecer a saída",
               "tipo": "caixa"
-            },
+            }
+          ]
+        },
+        {
+          "id": "p5b",
+          "titulo": "Base legal e início",
+          "texto": "Em \"Referência da avaliação de legítimo interesse\", informe o documento real que justifica abordar essas empresas; ele não é o consentimento delas. Clique em \"Iniciar abordagens com IA\".",
+          "antes": [
+            {
+              "acao": "fill",
+              "alvo": {
+                "rotulo": "Referência da avaliação de legítimo interesse",
+                "exato": true
+              },
+              "valor": "Avaliação de legítimo interesse nº 03/2026 — prospecção de empresas"
+            }
+          ],
+          "destaques": [
             {
               "alvo": {
                 "rotulo": "Referência da avaliação de legítimo interesse",
@@ -1093,7 +1124,8 @@
             "role": "button",
             "nome": "Iniciar abordagens com IA",
             "exato": true
-          }
+          },
+          "dica": "Antes de começar, o sistema confere o agente (publicado no número escolhido, com a ferramenta de mover negócios e acesso ao funil), a conexão e as etapas; se algo faltar, o aviso diz qual das duas coisas do agente faltou e nada começa. As duas ficam na aba \"Organiza o sistema\" do agente: a ferramenta em \"O que ele pode mexer no sistema\" e o funil em \"Em que negócios ele pode mexer\" — e só valem depois de publicar. Uma campanha por número de WhatsApp fica em andamento: cada conexão pode ter a sua ao mesmo tempo, e a primeira abordagem é preparada depois de um minuto."
         },
         {
           "id": "p6",

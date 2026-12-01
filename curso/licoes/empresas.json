@@ -92,7 +92,11 @@
           "titulo": "Procurar uma empresa",
           "texto": "A caixa de busca procura pelo nome fantasia, pela razão social ou pelo CNPJ, com ou sem pontos. Escreva \"Horizonte\" e a lista fica só com a construtora. Clique no nome para abrir a ficha.",
           "antes": [
-            { "acao": "fill", "alvo": { "placeholder": "Buscar por nome ou CNPJ" }, "valor": "Horizonte" }
+            {
+              "acao": "fill",
+              "alvo": { "placeholder": "Buscar por nome ou CNPJ" },
+              "valor": "Horizonte"
+            }
           ],
           "destaques": [
             {
@@ -101,12 +105,22 @@
               "tipo": "caixa"
             },
             {
-              "alvo": { "role": "link", "nome": "CONSTRUTORA HORIZONTE AZUL", "exato": true, "literal": true },
+              "alvo": {
+                "role": "link",
+                "nome": "CONSTRUTORA HORIZONTE AZUL",
+                "exato": true,
+                "literal": true
+              },
               "rotulo": "Clique aqui",
               "tipo": "seta"
             }
           ],
-          "clicar": { "role": "link", "nome": "CONSTRUTORA HORIZONTE AZUL", "exato": true, "literal": true }
+          "clicar": {
+            "role": "link",
+            "nome": "CONSTRUTORA HORIZONTE AZUL",
+            "exato": true,
+            "literal": true
+          }
         },
         {
           "id": "p5",
@@ -129,26 +143,32 @@
         {
           "id": "p6",
           "titulo": "Quem decide e os telefones",
-          "texto": "\"Pessoas / decisores\" lista quem trabalha na empresa e fala com a clínica, com o cargo de cada um. \"Telefones\" junta os números dessas pessoas: o Marcos tem dois, o celular e o fixo do RH. Clique num nome para abrir a ficha da pessoa, ou num número para abrir aquele contato.",
-          "dica": "Um telefone só aparece aqui se estiver ligado a uma pessoa da empresa. Quem liga telefone a pessoa é a importação de planilha, em Importações.",
+          "texto": "\"Pessoas / decisores\" lista quem trabalha na empresa e fala com a clínica, com o cargo de cada um. \"Telefones e e-mails\" junta os contatos dessas pessoas: o Marcos tem dois, o celular e o fixo do RH. Clique num nome para abrir a ficha da pessoa, ou num número para abrir aquele contato.",
+          "dica": "Um telefone só aparece aqui se estiver ligado a uma pessoa da empresa. \"Adicionar pessoa com contato\" cadastra a pessoa já com telefone ou e-mail.",
           "destaques": [
             {
-              "alvo": { "role": "link", "nome": "Marcos Teixeira", "exato": true, "literal": true },
+              "alvo": {
+                "role": "link",
+                "nome": "Marcos Teixeira",
+                "exato": true,
+                "literal": true,
+                "n": 0
+              },
               "rotulo": "Quem decide",
               "tipo": "caixa"
             },
             {
-              "alvo": { "texto": "Gerente de RH", "exato": true },
+              "alvo": { "texto": "Gerente de RH", "exato": true, "n": 0 },
               "rotulo": "Cargo",
               "tipo": "numero"
             },
             {
-              "alvo": { "role": "heading", "nome": "Telefones", "exato": true },
+              "alvo": { "role": "heading", "nome": "Telefones e e-mails", "exato": true },
               "rotulo": "Os números da empresa",
               "tipo": "caixa"
             },
             {
-              "alvo": { "role": "link", "nome": "+551133224410", "exato": true, "literal": true },
+              "alvo": { "texto": "+551133224410", "exato": true, "literal": true },
               "rotulo": "Fixo do RH",
               "tipo": "numero"
             }
@@ -192,10 +212,21 @@
           "texto": "Basta um campo: a razão social, o nome fantasia ou o CNPJ. Aqui a farmácia entra só com os nomes. Quando você tem o CNPJ, digite e clique em \"Consultar CNPJ\": os dados públicos da Receita preenchem o formulário, e nada é gravado até você clicar em \"Criar\". Se o CNPJ já está cadastrado, a tela avisa antes.",
           "dica": "Consultar o CNPJ manda o número para a BrasilAPI, um serviço público na internet. Ao criar uma empresa com CNPJ, essa consulta também roda sozinha.",
           "antes": [
-            { "acao": "click", "alvo": { "role": "button", "nome": "Nova empresa", "exato": true } },
+            {
+              "acao": "click",
+              "alvo": { "role": "button", "nome": "Nova empresa", "exato": true }
+            },
             { "acao": "aguardar", "alvo": { "role": "dialog" } },
-            { "acao": "fill", "alvo": { "role": "textbox", "n": 0, "dentro": { "role": "dialog" } }, "valor": "Drogaria Vida Plena Ltda" },
-            { "acao": "fill", "alvo": { "role": "textbox", "n": 1, "dentro": { "role": "dialog" } }, "valor": "Farmácia Vida Plena" }
+            {
+              "acao": "fill",
+              "alvo": { "role": "textbox", "n": 0, "dentro": { "role": "dialog" } },
+              "valor": "Drogaria Vida Plena Ltda"
+            },
+            {
+              "acao": "fill",
+              "alvo": { "role": "textbox", "n": 1, "dentro": { "role": "dialog" } },
+              "valor": "Farmácia Vida Plena"
+            }
           ],
           "destaques": [
             {
@@ -214,19 +245,53 @@
               "tipo": "numero"
             }
           ],
-          "clicar": { "role": "button", "nome": "Criar", "exato": true, "dentro": { "role": "dialog" } }
+          "clicar": {
+            "role": "button",
+            "nome": "Criar",
+            "exato": true,
+            "dentro": { "role": "dialog" }
+          }
         },
         {
           "id": "p3",
           "titulo": "A empresa entrou na lista",
-          "texto": "Depois de \"Criar\", a farmácia aparece no alto da lista. Sem CNPJ, a situação fica \"pending\": não há o que consultar. Para completar, abra a ficha e use \"Editar empresa\".",
+          "texto": "Depois de \"Criar\", a janela pergunta quem fala pela empresa. Você pode preencher ou clicar em \"Pular por agora\": a ficha da farmácia abre. Sem CNPJ, a linha \"Enriquecimento\" fica \"pending\": não há o que consultar. Para completar, use \"Editar empresa\".",
           "antes": [
-            { "acao": "click", "alvo": { "role": "button", "nome": "Criar", "exato": true, "dentro": { "role": "dialog" } } },
-            { "acao": "aguardar", "alvo": { "role": "link", "nome": "Farmácia Vida Plena", "exato": true, "literal": true } }
+            {
+              "acao": "click",
+              "alvo": {
+                "role": "button",
+                "nome": "Criar",
+                "exato": true,
+                "dentro": { "role": "dialog" }
+              }
+            },
+            {
+              "acao": "aguardar",
+              "alvo": { "role": "button", "nome": "Pular por agora", "exato": true }
+            },
+            {
+              "acao": "click",
+              "alvo": { "role": "button", "nome": "Pular por agora", "exato": true }
+            },
+            {
+              "acao": "aguardar",
+              "alvo": {
+                "role": "heading",
+                "nome": "Farmácia Vida Plena",
+                "exato": true,
+                "literal": true
+              }
+            }
           ],
           "destaques": [
             {
-              "alvo": { "role": "link", "nome": "Farmácia Vida Plena", "exato": true, "literal": true },
+              "alvo": {
+                "role": "heading",
+                "nome": "Farmácia Vida Plena",
+                "exato": true,
+                "literal": true
+              },
               "rotulo": "Empresa nova",
               "tipo": "caixa"
             }
@@ -262,7 +327,13 @@
           "texto": "\"Excluir empresa\" apaga o cadastro. Se ainda há pessoas ligadas à empresa, como o Paulo aqui na Rota Sul, a exclusão é recusada, a tela mostra o motivo e nada é apagado.",
           "destaques": [
             {
-              "alvo": { "role": "link", "nome": "Paulo Henrique Sales", "exato": true, "literal": true },
+              "alvo": {
+                "role": "link",
+                "nome": "Paulo Henrique Sales",
+                "exato": true,
+                "literal": true,
+                "n": 0
+              },
               "rotulo": "Pessoa ligada",
               "tipo": "numero"
             },

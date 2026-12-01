@@ -54,7 +54,7 @@
         {
           "id": "p2",
           "titulo": "As partes da tela",
-          "texto": "No alto fica o quadro de configuração: para onde o aviso vai e a chave que liga. Embaixo fica a lista \"Últimos avisos\", com o que já foi mandado. Nesta clínica o aviso já está ligado e vai para o celular da Helena. Repare que o menu lateral passa a marcar \"Agenda\": esta tela também fica dentro da Agenda.",
+          "texto": "No alto fica o quadro de configuração: para onde o aviso vai e a chave que liga. Nesta clínica o aviso já está ligado e vai para o celular da Helena. Repare que o menu lateral passa a marcar \"Agenda\": esta tela também fica dentro da Agenda.",
           "antes": [
             {
               "acao": "click",
@@ -80,7 +80,15 @@
               },
               "rotulo": "Título da tela",
               "tipo": "caixa"
-            },
+            }
+          ]
+        },
+        {
+          "id": "p2b",
+          "titulo": "A lista do que já saiu",
+          "texto": "Embaixo fica a lista \"Últimos avisos\", com o que já foi mandado.",
+          "antes": [],
+          "destaques": [
             {
               "alvo": {
                 "role": "heading",

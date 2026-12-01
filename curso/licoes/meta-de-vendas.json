@@ -55,7 +55,7 @@
         {
           "id": "p2",
           "titulo": "As partes da tela",
-          "texto": "No alto, o título e a frase logo abaixo dele explicam para que serve a meta. No meio fica o quadro com os dois campos e o botão \"Salvar meta\". Embaixo, uma nota avisa o que entra na conta: a meta é da clínica inteira e conta a quantidade de vendas ganhas no mês, e não o valor delas.",
+          "texto": "No alto, o título e a frase logo abaixo dele explicam para que serve a meta. No meio fica o quadro onde você escolhe o mês, o indicador (quantidade de vendas ou valor vendido) e de quem é a meta (a empresa, um funil ou uma pessoa), com o botão \"Salvar meta\". Embaixo, uma nota avisa o que entra na conta: a meta da empresa conta os negócios fechados como ganhos no mês; a do funil, só os daquele funil; a do vendedor, só os dele.",
           "antes": [
             {
               "acao": "click",
@@ -91,8 +91,7 @@
             },
             {
               "alvo": {
-                "texto": "Nesta primeira versão a meta é da EMPRESA inteira",
-                "exato": false
+                "texto": "A meta da empresa conta os negócios fechados como ganhos no mês"
               },
               "rotulo": "O que entra na conta",
               "tipo": "caixa"
@@ -102,7 +101,7 @@
         {
           "id": "p3",
           "titulo": "Preenchendo os campos",
-          "texto": "O campo \"Mês\" já vem no mês atual: a meta vale do dia 1º ao último dia dele. Em \"Vendas ganhas no mês\", digite quantos negócios a clínica quer fechar como ganhos. Aqui a Helena digitou 20. Use um número inteiro maior que zero: com o campo vazio ou em zero, o botão \"Salvar meta\" fica apagado. Embaixo do número, a frase \"Ainda não há meta para este mês.\" confirma que este mês ainda não tem meta salva.",
+          "texto": "O campo \"Mês\" já vem no mês atual: a meta vale do dia 1º ao último dia dele. Em \"Vendas ganhas no mês\", digite quantos negócios a clínica quer fechar como ganhos. Aqui a Helena digitou 20. Use um número inteiro maior que zero: com o campo vazio ou em zero, o botão \"Salvar meta\" fica apagado. Com o campo vazio, a frase embaixo dele diz \"Ainda não há meta para este mês.\" quando o mês não tem meta salva.",
           "dica": "Conta como venda o negócio marcado como ganho no funil, na data em que foi fechado. Um negócio criado no mês passado e ganho neste mês conta para este mês.",
           "antes": [
             {
@@ -130,14 +129,6 @@
               },
               "rotulo": "Quantas vendas fechar",
               "tipo": "caixa"
-            },
-            {
-              "alvo": {
-                "texto": "Ainda não há meta para este mês.",
-                "exato": true
-              },
-              "rotulo": "Ainda sem meta",
-              "tipo": "seta"
             }
           ],
           "clicar": {
@@ -149,7 +140,7 @@
         {
           "id": "p4",
           "titulo": "Salvando a meta",
-          "texto": "Clique em \"Salvar meta\". Um aviso rápido, \"Meta salva.\", pisca por alguns segundos no canto de baixo da tela (some sozinho), e a frase embaixo do número muda para \"Salvar de novo corrige a meta deste mês — nada é duplicado.\". A partir de agora a tela de Desempenho mostra o progresso da clínica contra essas 20 vendas.",
+          "texto": "Clique em \"Salvar meta\". Um aviso rápido, \"Meta salva.\", pisca por alguns segundos no canto de baixo da tela (some sozinho), e a frase embaixo do número diz \"Salvar de novo corrige a meta deste mês — nada é duplicado.\". A partir de agora a tela de Desempenho mostra o progresso da clínica contra essas 20 vendas.",
           "antes": [
             {
               "acao": "click",

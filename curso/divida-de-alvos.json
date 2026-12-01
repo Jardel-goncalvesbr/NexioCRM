@@ -1290,14 +1290,6 @@
   },
   {
    "modulo": "contatos",
-   "licao": "a-ficha-do-contato",
-   "passo": "p5",
-   "campo": "antes",
-   "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "contatos",
    "licao": "varios-de-uma-vez",
    "passo": "p4",
    "campo": "destaque",
@@ -1310,14 +1302,6 @@
    "passo": "p4",
    "campo": "destaque",
    "indice": 1,
-   "tipo": "texto"
-  },
-  {
-   "modulo": "conversoes",
-   "licao": "o-que-a-meta-recebe",
-   "passo": "p1",
-   "campo": "destaque",
-   "indice": 0,
    "tipo": "texto"
   },
   {
@@ -1570,26 +1554,10 @@
   },
   {
    "modulo": "empresas",
-   "licao": "empresas-conhecendo-a-tela",
-   "passo": "p6",
-   "campo": "destaque",
-   "indice": 3,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "empresas",
    "licao": "empresas-cadastrar-e-corrigir",
    "passo": "p3",
    "campo": "destaque",
    "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "empresas",
-   "licao": "empresas-cadastrar-e-corrigir",
-   "passo": "p3",
-   "campo": "antes",
-   "indice": 1,
    "tipo": "role-nome"
   },
   {
@@ -1607,22 +1575,6 @@
    "campo": "antes",
    "indice": 0,
    "tipo": "role-nome"
-  },
-  {
-   "modulo": "equipe",
-   "licao": "convidar-pessoas",
-   "passo": "p2",
-   "campo": "destaque",
-   "indice": 0,
-   "tipo": "rotulo"
-  },
-  {
-   "modulo": "equipe",
-   "licao": "convidar-pessoas",
-   "passo": "p2",
-   "campo": "antes",
-   "indice": 0,
-   "tipo": "rotulo"
   },
   {
    "modulo": "equipe",
@@ -1687,14 +1639,6 @@
    "campo": "antes",
    "indice": 2,
    "tipo": "css-texto"
-  },
-  {
-   "modulo": "etapas-do-funil",
-   "licao": "etapas-do-funil-motivos-de-perda",
-   "passo": "p4",
-   "campo": "antes",
-   "indice": 7,
-   "tipo": "role-nome"
   },
   {
    "modulo": "financeiro",
@@ -1779,14 +1723,6 @@
   {
    "modulo": "funis",
    "licao": "lendo-o-quadro",
-   "passo": "p1",
-   "campo": "antes",
-   "indice": 1,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "lendo-o-quadro",
    "passo": "p2",
    "campo": "destaque",
    "indice": 0,
@@ -1810,22 +1746,6 @@
   },
   {
    "modulo": "funis",
-   "licao": "lendo-o-quadro",
-   "passo": "p4",
-   "campo": "destaque",
-   "indice": 1,
-   "tipo": "texto"
-  },
-  {
-   "modulo": "funis",
-   "licao": "lendo-o-quadro",
-   "passo": "p5",
-   "campo": "destaque",
-   "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
    "licao": "achando-um-negocio",
    "passo": "p1",
    "campo": "destaque",
@@ -1838,14 +1758,6 @@
    "passo": "p1",
    "campo": "destaque",
    "indice": 2,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "achando-um-negocio",
-   "passo": "p2",
-   "campo": "destaque",
-   "indice": 1,
    "tipo": "role-nome"
   },
   {
@@ -1867,14 +1779,6 @@
   {
    "modulo": "funis",
    "licao": "achando-um-negocio",
-   "passo": "p4",
-   "campo": "destaque",
-   "indice": 1,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "achando-um-negocio",
    "passo": "p5",
    "campo": "antes",
    "indice": 0,
@@ -1886,126 +1790,6 @@
    "passo": "p5",
    "campo": "antes",
    "indice": 3,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "achando-um-negocio",
-   "passo": "p6",
-   "campo": "destaque",
-   "indice": 1,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "achando-um-negocio",
-   "passo": "p6",
-   "campo": "antes",
-   "indice": 5,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "novo-negocio",
-   "passo": "p1",
-   "campo": "antes",
-   "indice": 1,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "novo-negocio",
-   "passo": "p3",
-   "campo": "clicar",
-   "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "novo-negocio",
-   "passo": "p4",
-   "campo": "destaque",
-   "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "novo-negocio",
-   "passo": "p4",
-   "campo": "antes",
-   "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "novo-negocio",
-   "passo": "p4",
-   "campo": "antes",
-   "indice": 1,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "mover-e-fechar",
-   "passo": "p1",
-   "campo": "destaque",
-   "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "mover-e-fechar",
-   "passo": "p1",
-   "campo": "antes",
-   "indice": 1,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "mover-e-fechar",
-   "passo": "p1",
-   "campo": "antes",
-   "indice": 2,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "mover-e-fechar",
-   "passo": "p1",
-   "campo": "clicar",
-   "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "mover-e-fechar",
-   "passo": "p2",
-   "campo": "antes",
-   "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "mover-e-fechar",
-   "passo": "p4",
-   "campo": "antes",
-   "indice": 2,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "mover-e-fechar",
-   "passo": "p4",
-   "campo": "antes",
-   "indice": 3,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "mover-e-fechar",
-   "passo": "p5",
-   "campo": "destaque",
-   "indice": 0,
    "tipo": "role-nome"
   },
   {
@@ -2046,14 +1830,6 @@
    "passo": "p1",
    "campo": "destaque",
    "indice": 0,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "funis",
-   "licao": "ficha-do-negocio",
-   "passo": "p1",
-   "campo": "antes",
-   "indice": 1,
    "tipo": "role-nome"
   },
   {
@@ -2554,14 +2330,6 @@
   },
   {
    "modulo": "pessoas",
-   "licao": "pessoas-conhecendo-a-tela",
-   "passo": "p4",
-   "campo": "destaque",
-   "indice": 3,
-   "tipo": "role-nome"
-  },
-  {
-   "modulo": "pessoas",
    "licao": "pessoas-cadastrar-uma-pessoa",
    "passo": "p3",
    "campo": "destaque",
@@ -2963,14 +2731,6 @@
   {
    "modulo": "respostas-rapidas",
    "licao": "criar-resposta",
-   "passo": "p2",
-   "campo": "destaque",
-   "indice": 2,
-   "tipo": "texto"
-  },
-  {
-   "modulo": "respostas-rapidas",
-   "licao": "criar-resposta",
    "passo": "p4",
    "campo": "antes",
    "indice": 1,
@@ -3191,6 +2951,62 @@
    "campo": "antes",
    "indice": 1,
    "tipo": "role-nome"
+  },
+  {
+   "modulo": "admin-cobranca",
+   "licao": "planos",
+   "passo": "p2",
+   "campo": "antes",
+   "indice": 1,
+   "tipo": "rotulo"
+  },
+  {
+   "modulo": "empresas",
+   "licao": "empresas-cadastrar-e-corrigir",
+   "passo": "p3",
+   "campo": "antes",
+   "indice": 3,
+   "tipo": "role-nome"
+  },
+  {
+   "modulo": "memoria",
+   "licao": "memoria-aprendizados",
+   "passo": "p4",
+   "campo": "destaque",
+   "indice": 0,
+   "tipo": "texto"
+  },
+  {
+   "modulo": "memoria",
+   "licao": "memoria-aprendizados",
+   "passo": "p4",
+   "campo": "antes",
+   "indice": 0,
+   "tipo": "texto"
+  },
+  {
+   "modulo": "prospeccao",
+   "licao": "escolher-as-empresas",
+   "passo": "p1",
+   "campo": "antes",
+   "indice": 1,
+   "tipo": "role-nome"
+  },
+  {
+   "modulo": "empresas",
+   "licao": "empresas-conhecendo-a-tela",
+   "passo": "p6",
+   "campo": "destaque",
+   "indice": 3,
+   "tipo": "texto"
+  },
+  {
+   "modulo": "pessoas",
+   "licao": "pessoas-conhecendo-a-tela",
+   "passo": "p4",
+   "campo": "destaque",
+   "indice": 3,
+   "tipo": "texto"
   }
  ]
 }

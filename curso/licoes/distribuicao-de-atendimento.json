@@ -143,7 +143,7 @@
         {
           "id": "p5",
           "titulo": "Assinatura e telefone do cliente",
-          "texto": "No fim da tela ficam mais duas escolhas. A primeira diz se o nome de quem escreveu aparece na mensagem que chega ao cliente. A segunda diz se o telefone que o cliente informa na conversa entra sozinho na ficha dele. As duas têm uma lição só delas no fim deste módulo.",
+          "texto": "Mais abaixo ficam outras escolhas. Uma diz se o nome de quem escreveu aparece na mensagem que chega ao cliente. Outra diz se o telefone que o cliente informa na conversa entra sozinho na ficha dele. Essas duas têm uma lição só delas no fim deste módulo.",
           "antes": [
             {
               "acao": "rolar",
@@ -162,7 +162,7 @@
             },
             {
               "alvo": {
-                "role": "switch"
+                "css": "#telefone_de_ficha_vazia"
               },
               "rotulo": "Telefone entra sozinho na ficha",
               "tipo": "numero"
@@ -890,7 +890,7 @@
             {
               "acao": "rolar",
               "alvo": {
-                "role": "switch"
+                "css": "#telefone_de_ficha_vazia"
               }
             }
           ],
@@ -905,7 +905,7 @@
             },
             {
               "alvo": {
-                "role": "switch"
+                "css": "#telefone_de_ficha_vazia"
               },
               "rotulo": "Liga e desliga",
               "tipo": "seta"
@@ -919,7 +919,7 @@
             }
           ],
           "clicar": {
-            "role": "switch"
+            "css": "#telefone_de_ficha_vazia"
           }
         },
         {
@@ -930,21 +930,24 @@
             {
               "acao": "click",
               "alvo": {
-                "role": "switch"
+                "css": "#telefone_de_ficha_vazia"
               }
             },
             {
               "acao": "aguardar",
               "alvo": {
                 "texto": "^Ligado:",
-                "regex": true
+                "regex": true,
+                "dentro": {
+                  "css": "div:has(> [data-testid='telefone-de-ficha-vazia-estado'])"
+                }
               }
             }
           ],
           "destaques": [
             {
               "alvo": {
-                "role": "switch"
+                "css": "#telefone_de_ficha_vazia"
               },
               "rotulo": "Ligada",
               "tipo": "seta"

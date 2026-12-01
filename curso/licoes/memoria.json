@@ -196,7 +196,7 @@
               "tipo": "caixa"
             },
             {
-              "alvo": { "texto": "^\\d+ caracteres$", "regex": true },
+              "alvo": { "texto": "^\\d+ caracteres", "regex": true },
               "rotulo": "Tamanho do texto",
               "tipo": "numero"
             },
@@ -213,7 +213,10 @@
           "titulo": "A versão nova vale para todos",
           "texto": "Depois do clique, o texto vira a versão 3, e o selo passa a dizer \"v3 ativa\". Um aviso rápido confirma a publicação. Na próxima resposta, todos os agentes já seguem o texto novo. A versão 2 continua guardada no histórico, logo abaixo.",
           "antes": [
-            { "acao": "click", "alvo": { "role": "button", "nome": "Publicar versão", "exato": true } },
+            {
+              "acao": "click",
+              "alvo": { "role": "button", "nome": "Publicar versão", "exato": true }
+            },
             { "acao": "aguardar", "alvo": { "texto": "v3 ativa", "exato": true } }
           ],
           "destaques": [
@@ -275,14 +278,13 @@
           "texto": "Abre uma janela com o título \"Versão v1\", a data em que ela foi publicada e o texto exato daquela versão. Para fechar sem mudar nada, clique no X. Para voltar a esse texto, clique em \"Restaurar como nova versão\".",
           "antes": [
             { "acao": "click", "alvo": { "role": "button", "nome": "^v1 ", "regex": true } },
-            { "acao": "aguardar", "alvo": { "role": "button", "nome": "Restaurar como nova versão", "exato": true } }
+            {
+              "acao": "aguardar",
+              "alvo": { "role": "button", "nome": "Restaurar como nova versão", "exato": true }
+            }
           ],
           "destaques": [
-            {
-              "alvo": { "role": "dialog" },
-              "rotulo": "O texto da v1",
-              "tipo": "caixa"
-            },
+            { "alvo": { "role": "dialog" }, "rotulo": "O texto da v1", "tipo": "caixa" },
             {
               "alvo": { "role": "button", "nome": "Restaurar como nova versão", "exato": true },
               "rotulo": "Clique aqui",
@@ -297,7 +299,10 @@
           "texto": "O texto da v1 é copiado para o quadro, e a janela fecha. Por enquanto nada mudou para os agentes: o selo ainda diz \"v2 ativa\", e um aviso rápido lembra de clicar em \"Publicar versão\" para confirmar. Confira o texto, ajuste se quiser e publique. Ele entra como uma versão nova, a v3. A v2 continua no histórico: nenhuma versão é apagada.",
           "dica": "Restaurar a versão que já está ativa só traz de volta o texto dela. Como ele é igual ao que já vale, o botão \"Publicar versão\" fica apagado.",
           "antes": [
-            { "acao": "click", "alvo": { "role": "button", "nome": "Restaurar como nova versão", "exato": true } },
+            {
+              "acao": "click",
+              "alvo": { "role": "button", "nome": "Restaurar como nova versão", "exato": true }
+            },
             { "acao": "esperar", "ms": 800 }
           ],
           "destaques": [
@@ -359,8 +364,15 @@
           "titulo": "Escrever o aprendizado",
           "texto": "Em \"Título\", escreva um resumo curto, de até 200 caracteres. Em \"O que o agente deve saber\", escreva a regra em texto simples, do jeito que você explicaria a um colega. Os dois campos são obrigatórios. Depois, clique em \"Salvar aprendizado\". \"Cancelar\" fecha o formulário sem guardar.",
           "antes": [
-            { "acao": "click", "alvo": { "role": "button", "nome": "Novo aprendizado", "exato": true } },
-            { "acao": "fill", "alvo": { "rotulo": "Título", "exato": true }, "valor": "Retorno em até 30 dias não é cobrado" },
+            {
+              "acao": "click",
+              "alvo": { "role": "button", "nome": "Novo aprendizado", "exato": true }
+            },
+            {
+              "acao": "fill",
+              "alvo": { "rotulo": "Título", "exato": true },
+              "valor": "Retorno em até 30 dias não é cobrado"
+            },
             {
               "acao": "fill",
               "alvo": { "rotulo": "O que o agente deve saber", "exato": true },
@@ -391,8 +403,14 @@
           "titulo": "O aprendizado já vale",
           "texto": "O aprendizado novo aparece no topo da lista, com o selo \"manual\" e a data de hoje. Ele já vale: na próxima resposta, todos os agentes o levam em conta.",
           "antes": [
-            { "acao": "click", "alvo": { "role": "button", "nome": "Salvar aprendizado", "exato": true } },
-            { "acao": "aguardar", "alvo": { "css": "li:has-text('Retorno em até 30 dias não é cobrado')" } }
+            {
+              "acao": "click",
+              "alvo": { "role": "button", "nome": "Salvar aprendizado", "exato": true }
+            },
+            {
+              "acao": "aguardar",
+              "alvo": { "css": "li:has-text('Retorno em até 30 dias não é cobrado')" }
+            }
           ],
           "destaques": [
             {
@@ -414,46 +432,43 @@
         {
           "id": "p4",
           "titulo": "Arquivar o que não vale mais",
-          "texto": "Quando um aprendizado deixa de valer, ou quando você não concorda com algo que um agente anotou, clique em \"Arquivar\", no pé do item. Aqui, vamos arquivar a anotação do agente sobre o pilates.",
+          "texto": "Quando um aprendizado deixa de valer, ou quando você não concorda com algo que um agente anotou, abra o item clicando nele e depois clique em \"Arquivar\". Aqui, vamos arquivar a anotação do agente sobre o pilates.",
           "dica": "Não existe botão de apagar. Arquivar tira o aprendizado de uso sem perder o texto.",
           "destaques": [
             {
-              "alvo": { "css": "li:has-text('Pacientes do pilates preferem o fim da tarde')" },
+              "alvo": {
+                "texto": "Pacientes do pilates preferem o fim da tarde",
+                "exato": true,
+                "literal": true
+              },
               "rotulo": "Anotado pelo agente",
               "tipo": "caixa"
             },
             {
-              "alvo": {
-                "role": "button",
-                "nome": "Arquivar",
-                "exato": true,
-                "dentro": { "css": "li:has-text('Pacientes do pilates preferem o fim da tarde')" }
-              },
+              "alvo": { "role": "button", "nome": "Arquivar", "exato": true },
               "rotulo": "Clique aqui",
               "tipo": "seta"
             }
           ],
-          "clicar": {
-            "role": "button",
-            "nome": "Arquivar",
-            "exato": true,
-            "dentro": { "css": "li:has-text('Pacientes do pilates preferem o fim da tarde')" }
-          }
+          "clicar": { "role": "button", "nome": "Arquivar", "exato": true },
+          "antes": [
+            {
+              "acao": "click",
+              "alvo": {
+                "texto": "Pacientes do pilates preferem o fim da tarde",
+                "exato": true,
+                "literal": true
+              }
+            },
+            { "acao": "esperar", "ms": 600 }
+          ]
         },
         {
           "id": "p5",
           "titulo": "Onde ficam os arquivados",
           "texto": "O item sai da lista, e os agentes deixam de considerá-lo a partir da próxima resposta. Ele não foi apagado: fica entre os arquivados. Para vê-los, clique em \"Ver aprendizados arquivados\". Essa opção só aparece quando existe pelo menos um aprendizado arquivado.",
           "antes": [
-            {
-              "acao": "click",
-              "alvo": {
-                "role": "button",
-                "nome": "Arquivar",
-                "exato": true,
-                "dentro": { "css": "li:has-text('Pacientes do pilates preferem o fim da tarde')" }
-              }
-            },
+            { "acao": "click", "alvo": { "role": "button", "nome": "Arquivar", "exato": true } },
             { "acao": "esperar", "ms": 1200 }
           ],
           "destaques": [
@@ -468,19 +483,20 @@
         {
           "id": "p6",
           "titulo": "Reativar um aprendizado",
-          "texto": "Agora a lista mostra só os arquivados, cada um com o botão \"Reativar\". Reativar devolve o aprendizado à lista dos ativos, e os agentes voltam a levá-lo em conta. Para voltar à lista dos ativos, clique em \"Ver aprendizados ativos\".",
+          "texto": "Agora a lista mostra só os arquivados, e o botão \"Reativar\" aparece quando você abre um deles. Reativar devolve o aprendizado à lista dos ativos, e os agentes voltam a levá-lo em conta. Para voltar à lista dos ativos, clique em \"Ver aprendizados ativos\".",
           "antes": [
-            { "acao": "click", "alvo": { "role": "button", "nome": "Ver aprendizados arquivados", "exato": true } },
-            { "acao": "aguardar", "alvo": { "role": "button", "nome": "Ver aprendizados ativos", "exato": true } }
+            {
+              "acao": "click",
+              "alvo": { "role": "button", "nome": "Ver aprendizados arquivados", "exato": true }
+            },
+            {
+              "acao": "aguardar",
+              "alvo": { "role": "button", "nome": "Ver aprendizados ativos", "exato": true }
+            }
           ],
           "destaques": [
             {
-              "alvo": {
-                "role": "button",
-                "nome": "Reativar",
-                "exato": true,
-                "dentro": { "css": "li:has-text('Pacientes do pilates preferem o fim da tarde')" }
-              },
+              "alvo": { "role": "button", "nome": "Reativar", "exato": true },
               "rotulo": "Devolver ao uso",
               "tipo": "seta"
             },

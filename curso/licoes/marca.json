@@ -590,7 +590,7 @@
         {
           "id": "p4",
           "titulo": "E-mail escrito errado",
-          "texto": "Um endereço sem @ ou sem o final, como .com.br, mostra em vermelho \"Use um endereço de e-mail como contato@suaempresa.com\" e deixa o \"Salvar\" apagado. Corrija e clique em \"Salvar\". O nome e o endereço passam a valer nos próximos e-mails das suas automações, se o envio de e-mails do sistema estiver ligado.",
+          "texto": "Um endereço sem @ ou sem o final, como .com.br, mostra em vermelho \"Use um endereço de e-mail como contato@suaempresa.com\" e deixa o \"Salvar\" apagado.",
           "antes": [
             {
               "acao": "fill",
@@ -602,8 +602,7 @@
             {
               "acao": "rolar",
               "alvo": {
-                "role": "button",
-                "nome": "Salvar",
+                "texto": "Use um endereço de e-mail como contato@suaempresa.com",
                 "exato": true
               }
             }
@@ -616,7 +615,24 @@
               },
               "rotulo": "Endereço incompleto",
               "tipo": "caixa"
-            },
+            }
+          ]
+        },
+        {
+          "id": "p4b",
+          "titulo": "Corrigir e salvar",
+          "texto": "Corrija e clique em \"Salvar\". O nome e o endereço passam a valer nos próximos e-mails das suas automações, se o envio de e-mails do sistema estiver ligado.",
+          "antes": [
+            {
+              "acao": "rolar",
+              "alvo": {
+                "role": "button",
+                "nome": "Salvar",
+                "exato": true
+              }
+            }
+          ],
+          "destaques": [
             {
               "alvo": {
                 "role": "button",

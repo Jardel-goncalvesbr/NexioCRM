@@ -248,7 +248,7 @@
             },
             {
               "alvo": {
-                "rotulo": "Situação"
+                "css": "#tarefa-situacao"
               },
               "rotulo": "Situação",
               "tipo": "caixa"

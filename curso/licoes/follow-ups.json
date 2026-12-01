@@ -971,7 +971,6 @@
           "id": "p3",
           "titulo": "Quando é preciso ligar no agente",
           "texto": "Alguns fluxos só colocam pacientes sozinhos se estiverem ligados num agente publicado: os que usam a IA (\"Mensagem escrita pela IA\", \"Classificar (IA)\" ou uma espera em que a IA escolhe a hora) e os que começam por \"Falta confirmada pela equipe\", como o \"Falta · remarcar quem não veio\". Para ligar, abra Agentes, clique em \"Editar\" e role até o bloco \"Follow-up\". Ligue \"Habilitar gatilhos automáticos de follow-up\" e marque o fluxo em \"Fluxos publicados\".",
-          "dica": "Fluxos só com texto fixo e outros gatilhos, como o de silêncio, começam sozinhos mesmo sem agente. Só fluxos com o selo \"Ativo\" aparecem na lista do agente.",
           "rota": "/app/ai/agents",
           "antes": [
             {
@@ -1014,7 +1013,27 @@
               },
               "rotulo": "Ligar os gatilhos",
               "tipo": "caixa"
+            }
+          ]
+        },
+        {
+          "id": "p3b",
+          "titulo": "Os fluxos publicados",
+          "texto": "Com a chave ligada, marque em \"Fluxos publicados\" quais fluxos este agente usa.",
+          "antes": [
+            {
+              "acao": "rolar",
+              "alvo": {
+                "role": "group",
+                "nome": "Fluxos publicados"
+              }
             },
+            {
+              "acao": "esperar",
+              "ms": 600
+            }
+          ],
+          "destaques": [
             {
               "alvo": {
                 "role": "group",
@@ -1023,7 +1042,8 @@
               "rotulo": "Marque o fluxo",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "dica": "Fluxos só com texto fixo e outros gatilhos, como o de silêncio, começam sozinhos mesmo sem agente. Só fluxos com o selo \"Ativo\" aparecem na lista do agente."
         },
         {
           "id": "p4",

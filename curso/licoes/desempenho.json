@@ -497,8 +497,7 @@
      "destaques": [
       {
        "alvo": {
-        "texto": "Chance de fechamento definida em cada etapa do funil.",
-        "exato": true
+        "texto": "Chance de fechamento definida em cada etapa do funil."
        },
        "rotulo": "De onde vem a chance",
        "tipo": "caixa"
@@ -532,13 +531,13 @@
     {
      "id": "p1",
      "titulo": "O funil de agora",
-     "texto": "O cartão \"Funil\" conta os negócios abertos agora em cada etapa. Ele mostra uma barra para cada etapa de todos os funis da clínica, e o número do título é o total de abertos. Cada barra é proporcional à etapa com mais negócios, e as etapas vazias também aparecem, inclusive as de ganho e de perda, que ficam em zero: um negócio que chega nelas deixa de estar aberto. Os negócios ganhos ou perdidos não entram aqui: este cartão olha para o que ainda está em andamento, e não para os últimos 30 dias.",
+     "texto": "O cartão \"Funil atual\" conta os negócios abertos agora em cada etapa. Ele mostra uma barra para cada etapa de todos os funis da clínica, e o número do título é o total de abertos. Cada barra é proporcional à etapa com mais negócios, e as etapas vazias também aparecem, inclusive as de ganho e de perda, que ficam em zero: um negócio que chega nelas deixa de estar aberto. Os negócios ganhos ou perdidos não entram aqui: este cartão olha para o que ainda está em andamento, e não para os últimos 30 dias.",
      "rota": "/app/metrics",
      "antes": [],
      "destaques": [
       {
        "alvo": {
-        "css": "div.rounded-lg.border.bg-surface:has-text('Funil ·')"
+        "css": "div.rounded-lg.border.bg-surface:has-text('Funil atual')"
        },
        "rotulo": "Negócios abertos por etapa",
        "tipo": "caixa"
@@ -609,7 +608,7 @@
     {
      "id": "p4",
      "titulo": "Os números de uma pessoa",
-     "texto": "Com uma pessoa escolhida, o funil passa a se chamar \"Funil do atendente\" e conta só os negócios abertos no nome dela, e a tabela fica só com a linha dela. O cartão \"Por canal\" também passa a contar só as conversas dela. O Atrito, as Perdas, a Previsão e os Ganhos por período continuam mostrando a clínica inteira. Para voltar, escolha \"Todos os atendentes\".",
+     "texto": "Com uma pessoa escolhida, o funil passa a se chamar \"Funil atual do atendente\" e conta só os negócios abertos no nome dela, e a tabela fica só com a linha dela. O cartão \"Por canal\" também passa a contar só as conversas dela. O Atrito, as Perdas, a Previsão e os Ganhos por período continuam mostrando a clínica inteira. Para voltar, escolha \"Todos os atendentes\".",
      "antes": [
       {
        "acao": "click",
@@ -630,7 +629,7 @@
      "destaques": [
       {
        "alvo": {
-        "texto": "^Funil do atendente",
+        "texto": "^Funil atual do atendente",
         "regex": true
        },
        "rotulo": "Só os negócios da Ana",
@@ -673,13 +672,13 @@
     {
      "id": "p1",
      "titulo": "Cada número de WhatsApp",
-     "texto": "O cartão \"Por canal\" tem uma linha para cada número de WhatsApp que teve atendimento nos últimos 30 dias; um número parado no período não aparece. \"Conversas\" conta as conversas passadas para alguém da equipe nesse período. \"1ª resposta (média)\" é o tempo médio até a primeira resposta escrita por uma pessoa. \"Sem resposta\" conta, dessas conversas, quantas ainda não tiveram nenhuma resposta de alguém da equipe. Um número arquivado que teve atendimento no período continua aparecendo, marcado \"(arquivado)\".",
+     "texto": "O cartão \"Por canal\" tem uma linha para cada número de WhatsApp que teve atendimento nos últimos 30 dias; um número parado no período não aparece. \"Conversas\" conta as conversas passadas para alguém da equipe nesse período. \"1ª resposta (média)\" é o tempo médio até a primeira resposta escrita por uma pessoa. \"Ainda sem resposta\" conta, dessas conversas, quantas ainda não tiveram nenhuma resposta de alguém da equipe. Um número arquivado que teve atendimento no período continua aparecendo, marcado \"(arquivado)\".",
      "rota": "/app/metrics",
      "antes": [
       {
        "acao": "rolar",
        "alvo": {
-        "texto": "Sem resposta",
+        "texto": "Ainda sem resposta",
         "exato": true
        }
       }
@@ -694,7 +693,7 @@
       },
       {
        "alvo": {
-        "texto": "Sem resposta",
+        "texto": "Ainda sem resposta",
         "exato": true
        },
        "rotulo": "Ainda sem resposta da equipe",
@@ -801,7 +800,7 @@
      "destaques": [
       {
        "alvo": {
-        "texto": "Atrito, seu funil e sua performance nos últimos 30 dias.",
+        "texto": "Atrito, seu funil e seu desempenho.",
         "exato": true
        },
        "rotulo": "Texto para o atendente",
@@ -857,7 +856,7 @@
      "destaques": [
       {
        "alvo": {
-        "texto": "^Funil\\s+·",
+        "texto": "^Funil atual\\s+·",
         "regex": true
        },
        "rotulo": "Negócios que ela enxerga",

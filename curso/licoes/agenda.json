@@ -199,9 +199,10 @@
             },
             {
               "alvo": {
-                "css": "[data-testid^='celula-mes-']:has([data-testid='chip-mes-be300000-0000-4000-8000-000000000001'])"
+                "css": "[data-testid^='celula-mes-']:has([data-testid^='chip-mes-'])",
+                "n": 0
               },
-              "rotulo": "Dia com +1",
+              "rotulo": "Dia com compromissos",
               "tipo": "seta"
             }
           ]

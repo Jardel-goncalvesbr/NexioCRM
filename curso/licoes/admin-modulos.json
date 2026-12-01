@@ -21,8 +21,7 @@
         {
           "id": "p1",
           "titulo": "Onde fica a tela",
-          "texto": "No Admin, o item \"Módulos\" do menu abre os \"Módulos da instalação\". Um módulo é uma parte extra do sistema, com lugar próprio para guardar os dados dele. Ele só ocupa espaço no servidor depois de instalado. E a instalação vale para todas as empresas deste servidor, não só para a sua clínica.",
-          "dica": "Só quem administra o servidor inteiro vê esta tela. Para os outros usuários, o endereço abre a página \"Acesso negado\". A faixa amarela \"Sem SMTP configurado\", no alto, é um aviso geral do Admin: o envio de e-mails ainda não está configurado. O item \"E-mail\" do menu leva ao ajuste.",
+          "texto": "No Admin, o item \"Módulos\" do menu abre os \"Módulos da instalação\".",
           "rota": "/admin/modulos",
           "antes": [],
           "destaques": [
@@ -34,7 +33,24 @@
               },
               "rotulo": "Módulos no menu do Admin",
               "tipo": "caixa"
-            },
+            }
+          ]
+        },
+        {
+          "id": "p1b",
+          "titulo": "Os módulos da instalação",
+          "texto": "Um módulo é uma parte extra do sistema, com lugar próprio para guardar os dados dele. Ele só ocupa espaço no servidor depois de instalado. E a instalação vale para todas as empresas deste servidor, não só para a sua clínica.",
+          "antes": [
+            {
+              "acao": "rolar",
+              "alvo": {
+                "role": "heading",
+                "nome": "Módulos da instalação",
+                "exato": true
+              }
+            }
+          ],
+          "destaques": [
             {
               "alvo": {
                 "role": "heading",
@@ -44,7 +60,8 @@
               "rotulo": "Vale para o servidor inteiro",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "dica": "Só quem administra o servidor inteiro vê esta tela. Para os outros usuários, o endereço abre a página \"Acesso negado\". A faixa amarela \"Sem SMTP configurado\", no alto, é um aviso geral do Admin: o envio de e-mails ainda não está configurado. O item \"E-mail\" do menu leva ao ajuste."
         },
         {
           "id": "p2",
