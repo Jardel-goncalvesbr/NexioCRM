@@ -212,7 +212,7 @@ async function main() {
   abrirManifestoDaRodada(arquivoCapturas, selecionadas);
   const browser = await chromium.launch({
     channel: process.env.CURSO_BROWSER_CHANNEL || undefined,
-    args: [`--lang=${idioma}`],
+    args: [`--lang=${idioma}`, "--font-render-hinting=none"],
     env: {
       ...process.env,
       LANG: idioma === "es" ? "es_ES.UTF-8" : "pt_BR.UTF-8",

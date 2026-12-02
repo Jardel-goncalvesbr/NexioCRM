@@ -253,7 +253,7 @@ async function main() {
   const ctx = await contextoDaBancada();
   const browser = await chromium.launch({
     channel: process.env.CURSO_BROWSER_CHANNEL || undefined,
-    args: [`--lang=${idioma}`],
+    args: [`--lang=${idioma}`, "--font-render-hinting=none"],
   });
   const contexto = await browser.newContext({
     viewport: { width: 1440, height: 900 },
