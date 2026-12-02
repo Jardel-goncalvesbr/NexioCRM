@@ -1777,10 +1777,23 @@
         {
           "id": "p1",
           "titulo": "Calar o robô numa conversa sua",
-          "texto": "Esta conversa já está no seu nome, mas o atendimento automático (o robô) ainda pode responder nela. O seu nome aparece logo abaixo do nome do cliente (nesta demonstração, Helena Prado). \"Pausar o automático\" faz o robô parar de responder nesta conversa, e o responsável continua o mesmo. O botão \"Liberar\", logo à esquerda, faz outra coisa: solta a conversa, que fica sem responsável.",
+          "texto": "Esta conversa já está no seu nome, mas o atendimento automático (o robô) ainda pode responder nela. O seu nome aparece logo abaixo do nome do cliente (nesta demonstração, Helena Prado). \"Pausar o automático\", no menu \"Mais ações\" (o botão de três pontos no alto da conversa), faz o robô parar de responder nesta conversa, e o responsável continua o mesmo. O botão \"Liberar\", no alto da conversa, faz outra coisa: solta a conversa, que fica sem responsável.",
           "dica": "Numa conversa sem responsável, o botão que cala o robô é o \"Assumir\".",
           "rota": "/app/inbox?id=be100000-0000-4000-8000-000000000007",
-          "antes": [],
+          "antes": [
+            {
+              "acao": "click",
+              "alvo": {
+                "testid": "menu-de-acoes"
+              }
+            },
+            {
+              "acao": "aguardar",
+              "alvo": {
+                "testid": "pausar-o-automatico"
+              }
+            }
+          ],
           "destaques": [
             {
               "alvo": {
@@ -1798,9 +1811,7 @@
             },
             {
               "alvo": {
-                "role": "button",
-                "nome": "Liberar",
-                "exato": true
+                "testid": "acao-liberar"
               },
               "rotulo": "Soltar a conversa (é outra coisa)",
               "tipo": "caixa"
@@ -1816,6 +1827,12 @@
           "texto": "Com o robô pausado, aparece o aviso \"Automático pausado — alguém assumiu\", e o botão muda para \"Devolver ao automático\". Ao devolver, o robô volta a atender e a conversa fica sem responsável.",
           "dica": "Se o robô estava parado para o cliente inteiro (isso acontece quando ele pediu para falar com uma pessoa), devolver religa o robô em todas as conversas desse cliente. Se a ficha do cliente estiver marcada como \"Sempre atendimento humano\", o sistema não deixa devolver.",
           "antes": [
+            {
+              "acao": "click",
+              "alvo": {
+                "testid": "menu-de-acoes"
+              }
+            },
             {
               "acao": "click",
               "alvo": {
@@ -2104,7 +2121,7 @@
         {
           "id": "p7",
           "titulo": "Arquivar sem apagar",
-          "texto": "\"Arquivar\" tira a conversa da Fila e da aba Minhas e a guarda na aba Arquivadas (é o \"histórico\" de que a confirmação fala). Nada é apagado. Se a conversa ainda estava aberta, o atendimento é encerrado; se o cliente escrever de novo, ela volta, sem responsável.",
+          "texto": "\"Arquivar\", no menu \"Mais ações\", tira a conversa da Fila e da aba Minhas e a guarda na aba Arquivadas (é o \"histórico\" de que a confirmação fala). Nada é apagado. Se a conversa ainda estava aberta, o atendimento é encerrado; se o cliente escrever de novo, ela volta, sem responsável.",
           "dica": "O lembrete marcado antes continua ligado. Depois de reabrir, o botão no topo da conversa diz \"Lembrete ativo\", e é por ele que você cancela.",
           "antes": [
             {
@@ -2126,9 +2143,13 @@
             {
               "acao": "click",
               "alvo": {
-                "role": "button",
-                "nome": "Arquivar",
-                "exato": true
+                "testid": "menu-de-acoes"
+              }
+            },
+            {
+              "acao": "click",
+              "alvo": {
+                "testid": "acao-arquivar"
               }
             }
           ],
@@ -2635,7 +2656,10 @@
           "clicar": {
             "role": "button",
             "nome": "Mais ações",
-            "exato": true
+            "exato": true,
+            "dentro": {
+              "testid": "barra-de-acoes-em-lote"
+            }
           }
         },
         {
@@ -2649,7 +2673,10 @@
               "alvo": {
                 "role": "button",
                 "nome": "Mais ações",
-                "exato": true
+                "exato": true,
+                "dentro": {
+                  "testid": "barra-de-acoes-em-lote"
+                }
               }
             },
             {

@@ -421,7 +421,7 @@
           "destaques": [
             {
               "alvo": {
-                "css": "code.truncate"
+                "css": "section:has(> p:text-is('Endereço da fonte')) code"
               },
               "rotulo": "Endereço da fonte",
               "tipo": "caixa"
