@@ -1974,6 +1974,14 @@
                 "nome": "Em 1 hora",
                 "exato": true
               }
+            },
+            {
+              "acao": "hover",
+              "alvo": {
+                "role": "menuitem",
+                "nome": "Em 1 hora",
+                "exato": true
+              }
             }
           ],
           "destaques": [
